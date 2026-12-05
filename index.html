@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Note</title>
+    <style>
+        :root {
+            --primary: #0176d3;
+            --primary-hover: #014486;
+            --success: #2e844a;
+            --error: #ea001c;
+            --bg: #f3f3f3;
+            --card-bg: #ffffff;
+            --text: #181818;
+            --text-secondary: #706e6b;
+            --border: #dddbda;
+            --radius: 8px;
+            --shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        header h1 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .screen {
+            display: none;
+        }
+        .screen.active {
+            display: block;
+        }
+
+        .home-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .file-upload-box {
+            border: 2px dashed var(--primary);
+            background: rgba(1, 118, 211, 0.03);
+            padding: 28px 20px;
+            text-align: center;
+            border-radius: var(--radius);
+            margin-top: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .file-upload-box:hover {
+            background: rgba(1, 118, 211, 0.07);
+            transform: translateY(-1px);
+        }
+
+        .prompt-helper-box {
+            margin-top: 16px;
+            padding: 14px 16px;
+            background: #f8f9fa;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+        }
+
+        .prompt-helper-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .prompt-helper-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .prompt-helper-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .prompt-preview-area {
+            display: none;
+            margin-top: 12px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 12px;
+            font-family: "Consolas", "Monaco", "Courier New", monospace;
+            font-size: 0.82rem;
+            line-height: 1.55;
+            white-space: pre-wrap;
+            color: #24292f;
+            max-height: 260px;
+            overflow-y: auto;
+        }
+        .prompt-preview-area.show {
+            display: block;
+        }
+
+        .options-group {
+            margin: 14px 0 4px;
+            padding: 14px 16px;
+            background: #f8f9fa;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .start-num-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .start-num-input {
+            width: 82px;
+            padding: 5px 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+        .start-num-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        .start-num-input:disabled {
+            background: #e9ecef;
+            color: #adb5bd;
+            cursor: not-allowed;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background-color: #706e6b;
+        }
+        .btn-secondary:hover {
+            background-color: #514f4d;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+        }
+        .btn-success:hover {
+            background-color: #236538;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+        .btn-outline:hover {
+            background: var(--bg);
+        }
+        .btn-outline.active-toggle {
+            background: #e8f3ff;
+            border-color: var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .history-table-wrapper {
+            overflow-x: auto;
+            margin-top: 16px;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .history-table th, .history-table td {
+            border: 1px solid var(--border);
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .history-table th {
+            background: #f8f9fa;
+            color: var(--text);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .history-table tr:nth-child(even) {
+            background: #fcfcfc;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .quiz-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .question-title {
+            font-size: 1.18rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text);
+            line-height: 1.55;
+        }
+
+        .inline-translation {
+            font-size: 0.95rem;
+            color: #0366d6;
+            background: #f5f9ff;
+            padding: 10px 14px;
+            border-left: 3px solid var(--primary);
+            border-radius: 4px;
+            margin-bottom: 18px;
+            font-weight: 500;
+            display: none;
+        }
+        .inline-translation.show {
+            display: block;
+        }
+
+        .choice-inline-translation {
+            font-size: 0.88rem;
+            color: #0366d6;
+            margin-top: 5px;
+            font-weight: normal;
+            display: none;
+        }
+        .choice-inline-translation.show {
+            display: block;
+        }
+
+        .tts-toolbar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f8f9fa;
+            padding: 8px 12px;
+            border-radius: var(--radius);
+            margin-bottom: 12px;
+            border: 1px solid var(--border);
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+        }
+
+        .tts-toolbar select {
+            padding: 4px 8px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+        }
+
+        .translation-controls {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+
+        .choices-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .choice-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #fff;
+        }
+
+        .choice-label:hover {
+            border-color: var(--primary);
+            background: rgba(1, 118, 211, 0.02);
+        }
+
+        .choice-label input {
+            margin-top: 5px;
+        }
+
+        .choice-label.correct-choice {
+            border-color: var(--success);
+            background: rgba(46, 132, 74, 0.08);
+        }
+
+        .choice-label.incorrect-choice {
+            border-color: var(--error);
+            background: rgba(234, 0, 28, 0.08);
+        }
+
+        .typing-box {
+            background: #fafbfc;
+            border: 1px solid #d0d7de;
+            border-radius: var(--radius);
+            padding: 16px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        .typing-box.show {
+            display: block;
+        }
+
+        .typing-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .typing-stats {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .typing-target-display {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 12px 14px;
+            font-family: "Consolas", "Monaco", "Courier New", monospace;
+            font-size: 0.96rem;
+            line-height: 1.75;
+            margin-bottom: 10px;
+            word-break: break-word;
+            user-select: none;
+        }
+
+        .typing-section-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 1px 6px;
+            border-radius: 4px;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+        .badge-q {
+            background: #e8f3ff;
+            color: #0176d3;
+        }
+        .badge-a {
+            background: #e6f4ea;
+            color: #2e844a;
+        }
+
+        .typing-answer-divider {
+            display: block;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed #d0d7de;
+        }
+
+        .char-correct {
+            color: #1a7f37;
+            background-color: #dafbe1;
+            border-radius: 2px;
+        }
+        .char-incorrect {
+            color: #cf222e;
+            background-color: #ffebe9;
+            text-decoration: underline;
+            border-radius: 2px;
+        }
+        .char-current {
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .typing-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid var(--primary);
+            border-radius: 6px;
+            font-family: "Consolas", "Monaco", "Courier New", monospace;
+            font-size: 0.95rem;
+            resize: vertical;
+            min-height: 76px;
+        }
+        .typing-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(1, 118, 211, 0.15);
+        }
+
+        .full-translation-box {
+            background: #f0f7ff;
+            border: 1px solid #cce4ff;
+            border-radius: var(--radius);
+            padding: 16px 18px;
+            margin-bottom: 20px;
+            display: none;
+            font-size: 0.95rem;
+        }
+        .full-translation-box.show {
+            display: block;
+        }
+        .full-translation-box-header {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #d6e9ff;
+            padding-bottom: 6px;
+        }
+        .full-translation-question {
+            font-weight: 700;
+            color: #181818;
+            margin-bottom: 12px;
+            line-height: 1.55;
+        }
+        .full-translation-choices {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .full-translation-choices li {
+            line-height: 1.5;
+            color: #2c2c2c;
+        }
+
+        .explanation-box {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px 18px;
+            margin-bottom: 20px;
+            display: none;
+            font-size: 0.95rem;
+        }
+        .explanation-box.show {
+            display: block;
+        }
+
+        .explanation-box h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.02rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 6px;
+        }
+
+        .explanation-box ul {
+            margin-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        .explanation-box li {
+            margin-bottom: 5px;
+        }
+
+        .feedback-box {
+            padding: 12px 16px;
+            border-radius: var(--radius);
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+        .feedback-box.correct {
+            background: rgba(46, 132, 74, 0.1);
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+        .feedback-box.incorrect {
+            background: rgba(234, 0, 28, 0.1);
+            color: var(--error);
+            border: 1px solid var(--error);
+        }
+
+        .quiz-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            border-top: 1px solid var(--border);
+            padding-top: 16px;
+        }
+
+        .result-summary {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .score-circle span {
+            font-size: 0.85rem;
+            font-weight: normal;
+        }
+
+        .incorrect-list {
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .incorrect-item {
+            padding: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        .incorrect-item:hover {
+            background: #f8f9fa;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #333;
+            color: white;
+            padding: 10px 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: none;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>시험 연습 플랫폼</h1>
+            <p>규격 마크다운(.md) 기반 스마트 학습 & 영문 필사 웹앱</p>
+        </header>
+
+        <!-- 1. HOME SCREEN -->
+        <div id="screen-home" class="screen active">
+            <div class="card">
+                <div class="home-top-bar">
+                    <h2>문제집 불러오기</h2>
+                    <button type="button" class="btn btn-outline" style="padding: 7px 14px; font-size: 0.9rem;" onclick="openHistoryScreen()">📊 학습 기록 보기</button>
+                </div>
+                <p style="color: var(--text-secondary); margin-bottom: 12px;">보유한 규격 마크다운(.md) 파일을 선택해 바로 학습을 시작하세요. (서버 없이 브라우저에서 즉시 실행)</p>
+
+                <div class="options-group">
+                    <div class="start-num-group">
+                        <label for="input-start-number">🔢 시작 문제 번호:</label>
+                        <input type="number" id="input-start-number" class="start-num-input" min="1" value="1" placeholder="1">
+                        <span style="font-size: 0.85rem; color: var(--text-secondary);">번부터 풀기</span>
+                    </div>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="chk-shuffle" onchange="toggleShuffleOption()"> 문제 순서 랜덤 섞기 (Shuffle)
+                    </label>
+                </div>
+
+                <div class="file-upload-box" onclick="document.getElementById('local-file-input').click()">
+                    <p style="font-size: 1.05rem;">📂 <strong>마크다운(.md) 문제집 파일 열기</strong></p>
+                    <p style="font-size: 0.86rem; color: var(--text-secondary); margin-top: 4px;">클릭하여 PC나 스마트폰에 저장된 `.md` 파일을 선택하세요.</p>
+                    <input type="file" id="local-file-input" accept=".md,.txt" style="display: none;" onchange="handleLocalFile(event)">
+                </div>
+
+                <div class="prompt-helper-box">
+                    <div class="prompt-helper-header">
+                        <div>
+                            <strong style="font-size: 0.92rem;">✨ 새 문제 마크다운(.md) 생성용 프롬프트</strong>
+                            <p class="prompt-helper-desc">시험 PDF나 텍스트를 이 웹앱 전용 규격 `.md`로 변환할 때 AI에 붙여넣어 사용하세요.</p>
+                        </div>
+                        <div class="prompt-helper-actions">
+                            <button type="button" class="btn btn-outline" style="padding: 6px 12px; font-size: 0.85rem;" onclick="togglePromptPreview()">👀 규격 보기</button>
+                            <button type="button" class="btn" style="padding: 6px 14px; font-size: 0.85rem;" onclick="copyFormatPrompt()">📋 프롬프트 복사하기</button>
+                        </div>
+                    </div>
+                    <pre id="prompt-preview-area" class="prompt-preview-area"></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1-2. HISTORY SCREEN -->
+        <div id="screen-history" class="screen">
+            <div class="card">
+                <div class="quiz-header">
+                    <h2 style="font-size: 1.25rem; color: var(--text);">📊 내 학습 기록 (브라우저 저장)</h2>
+                    <div class="quiz-header-actions">
+                        <button type="button" class="btn btn-outline" style="padding: 5px 12px; font-size: 0.85rem; color: var(--error); border-color: #f3c6cb;" onclick="clearLocalHistory()">🗑️ 기록 초기화</button>
+                        <button type="button" class="btn" style="padding: 5px 14px; font-size: 0.85rem;" onclick="goHome()">처음으로</button>
+                    </div>
+                </div>
+                <p style="font-size: 0.88rem; color: var(--text-secondary);">현재 사용 중인 기기의 브라우저에 자동 저장된 풀이 내역입니다.</p>
+                <div id="history-content-container" class="history-table-wrapper"></div>
+            </div>
+        </div>
+
+        <!-- 2. QUIZ SCREEN -->
+        <div id="screen-quiz" class="screen">
+            <div class="card">
+                <div class="quiz-header">
+                    <span id="quiz-progress">진행 1 / 20</span>
+                    <span id="quiz-subject-name">과목명</span>
+                    <div class="quiz-header-actions">
+                        <button class="btn btn-success" style="padding: 4px 10px; font-size: 0.8rem;" onclick="saveProgressLocally()">💾 중간 기록 저장</button>
+                        <button class="btn btn-outline" style="padding: 4px 8px; font-size: 0.8rem;" onclick="goHome()">처음으로</button>
+                    </div>
+                </div>
+
+                <div class="tts-toolbar">
+                    <span>🔊 TTS:</span>
+                    <button class="btn btn-outline" style="padding: 4px 8px; font-size: 0.8rem;" onclick="startTTS('en')">▶ 영문 듣기</button>
+                    <button class="btn btn-outline" style="padding: 4px 8px; font-size: 0.8rem;" onclick="startTTS('ko')">🇰🇷 번역 듣기</button>
+                    <button class="btn btn-outline" style="padding: 4px 8px; font-size: 0.8rem;" onclick="stopTTS()">⏹ 정지</button>
+                    <label>배속:</label>
+                    <select id="tts-rate" onchange="updateTTSRate()">
+                        <option value="0.8">0.8x</option>
+                        <option value="1.0" selected>1.0x</option>
+                        <option value="1.2">1.2x</option>
+                    </select>
+                    <label class="checkbox-label" style="font-size: 0.85rem; margin-left: auto;">
+                        <input type="checkbox" id="tts-auto"> 자동 낭독
+                    </label>
+                </div>
+
+                <div class="translation-controls">
+                    <button id="btn-toggle-inline" class="btn btn-outline" style="font-size: 0.88rem; padding: 6px 12px;" onclick="toggleInlineTranslation()">🇰🇷 1:1 인라인 번역 보기 (OFF)</button>
+                    <button id="btn-toggle-full" class="btn btn-outline" style="font-size: 0.88rem; padding: 6px 12px;" onclick="toggleFullTranslationBox()">🇰🇷 번역 전체 박스 펼치기</button>
+                    <button id="btn-toggle-typing" class="btn btn-outline" style="font-size: 0.88rem; padding: 6px 12px;" onclick="toggleTypingMode()">⌨️ 타이핑 연습 (OFF)</button>
+                </div>
+
+                <div id="feedback-container"></div>
+
+                <div id="question-text" class="question-title"></div>
+                <div id="inline-question-translation" class="inline-translation"></div>
+
+                <div id="choices-container" class="choices-container"></div>
+
+                <div id="typing-box" class="typing-box">
+                    <div class="typing-header">
+                        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                            <strong>⌨️ 영문 타이핑(필사) 연습</strong>
+                            <select id="typing-scope" onchange="resetTypingPractice()" style="padding: 3px 8px; border-radius: 4px; border: 1px solid var(--border); font-size: 0.82rem;">
+                                <option value="question">지문만 치기</option>
+                                <option value="both" selected>지문 + 정답 보기 함께 치기</option>
+                            </select>
+                        </div>
+                        <div class="typing-stats">
+                            <span id="typing-cpm">0 CPM</span> · <span id="typing-acc">100%</span>
+                        </div>
+                    </div>
+                    <div id="typing-target" class="typing-target-display"></div>
+                    <textarea id="typing-input" class="typing-input" placeholder="위 영문 지문을 그대로 따라 입력해 보세요... (줄바꿈은 엔터 또는 스페이스 모두 허용)" oninput="handleTypingInput()" spellcheck="false"></textarea>
+                </div>
+
+                <div id="full-translation-box" class="full-translation-box">
+                    <div class="full-translation-box-header">🇰🇷 한국어 번역 전체 내용</div>
+                    <div id="full-translation-question" class="full-translation-question"></div>
+                    <ul id="full-translation-choices" class="full-translation-choices"></ul>
+                </div>
+
+                <div id="explanation-box" class="explanation-box">
+                    <h3>📖 단어·용어 및 핵심 개념 해설</h3>
+                    <div id="explanation-content" style="margin-top: 8px;"></div>
+                </div>
+
+                <div class="quiz-footer">
+                    <button id="btn-submit" class="btn" onclick="submitAnswer()">정답 제출</button>
+                    <button id="btn-next" class="btn btn-success" style="display:none;" onclick="nextQuestion()">다음 문제 ➡</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. RESULT SCREEN -->
+        <div id="screen-result" class="screen">
+            <div class="card result-summary">
+                <h2>학습 완료!</h2>
+                <p id="result-subject-info" style="color: var(--text-secondary); margin-bottom: 20px;">과목명</p>
+                
+                <div class="score-circle">
+                    <div id="score-percentage">85%</div>
+                    <span id="score-fraction">17 / 20</span>
+                </div>
+
+                <div style="display: flex; justify-content: center; gap: 30px; margin-bottom: 20px;">
+                    <div>정답: <strong id="correct-count" style="color: var(--success);">0</strong>개</div>
+                    <div>오답: <strong id="incorrect-count" style="color: var(--error);">0</strong>개</div>
+                </div>
+
+                <div id="incorrect-review-container" style="display:none;">
+                    <h3 style="text-align: left; font-size: 1.1rem; margin-bottom: 10px;">틀린 문제 복습</h3>
+                    <div id="incorrect-list" class="incorrect-list"></div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" onclick="goHome()">과목 선택 화면</button>
+                    <button id="btn-retry-incorrect" class="btn" onclick="retryIncorrect()" style="display:none;">틀린 문제만 다시 풀기</button>
+                    <button class="btn btn-outline" onclick="openHistoryScreen()">📊 학습 기록 확인</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast">메시지</div>
+
+    <script>
+        const STORAGE_KEY = 'quiz_note_public_history_v1';
+
+        const FORMAT_GENERATION_PROMPT = `첨부한 시험 문제(PDF/텍스트/이미지)를 아래 마크다운(.md) 표준 규격에 맞춰 한 문제도 빠짐없이 변환해줘.
+코드 블록(\`\`\`markdown ... \`\`\`) 안에 전체 내용을 담아서 바로 .md 파일로 저장할 수 있게 출력해줘.
+
+[필수 출력 포맷 규격]
+- 각 문항은 반드시 \`## 📝 NO. {번호}\`로 시작할 것.
+- 영문 문제와 선택지는 \`### 🇬🇧 Question (English)\` 아래에 배치하고, 선택지는 \`- **A.** \`, \`- **B.** \` 형식으로 작성할 것. (원문 축약 금지)
+- 정답과 한국어 번역은 반드시 \`<details>\` 블록 안에 넣고, 정답 줄은 \`> ✅ **정답:** **\`A\`**\` (복수 정답일 경우 **\`A, C\`**) 형식을 정확히 지킬 것.
+- \`<details>\` 안의 한국어 번역은 첫 줄에 굵은 한국어 문제 지문을 적고, 바로 아래에 \`- **A.** \` ~ \`- **E.** \` 형식으로 선택지 번역을 작성할 것.
+- 마지막에 \`### 📖 단어·숙어 및 핵심 용어 정리\` 섹션을 넣고 핵심 영단어·숙어와 관련 개념을 정리할 것.
+
+[출력 예시]
+## 📝 NO. 1
+
+### 🇬🇧 Question (English)
+Which HTTP status code indicates that a requested resource was not found on the server?
+
+- **A.** 200 OK
+- **B.** 301 Moved Permanently
+- **C.** 404 Not Found
+- **D.** 500 Internal Server Error
+
+<details>
+<summary>🇰🇷 한국어 번역 및 정답 보기 (클릭하여 펼치기)</summary>
+
+> ✅ **정답:** **\`C\`**
+
+**요청한 리소스를 서버에서 찾을 수 없음을 나타내는 HTTP 상태 코드는 무엇인가?**
+- **A.** 200 OK (요청 성공)
+- **B.** 301 Moved Permanently (영구 이동)
+- **C.** 404 Not Found (리소스를 찾을 수 없음)
+- **D.** 500 Internal Server Error (서버 내부 오류)
+</details>
+
+### 📖 단어·숙어 및 핵심 용어 정리
+- **indicate**: 나타내다, 가리키다
+- **resource**: 자원, 리소스 (웹상의 문서·이미지·데이터 등)
+- **404 Not Found**: 클라이언트가 요청한 경로에 해당하는 리소스가 서버에 존재하지 않을 때 반환되는 응답 코드
+
+---`;
+
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let scoreCorrect = 0;
+        let scoreIncorrect = 0;
+        let incorrectQuestionsList = [];
+        let currentSubjectName = "";
+        let isRetryMode = false;
+        let isAnswerSubmitted = false;
+        let inlineTranslationActive = false;
+        let fullTranslationBoxActive = false;
+        let typingModeActive = false;
+
+        let typingQuestionPart = "";
+        let typingAnswerPart = "";
+        let typingFullTarget = "";
+        let typingStartTime = null;
+        let typingCompleted = false;
+
+        let synth = window.speechSynthesis;
+        let ttsSpeaking = false;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const previewEl = document.getElementById('prompt-preview-area');
+            if (previewEl) previewEl.textContent = FORMAT_GENERATION_PROMPT;
+        });
+
+        function toggleShuffleOption() {
+            const isShuffle = document.getElementById('chk-shuffle').checked;
+            document.getElementById('input-start-number').disabled = isShuffle;
+        }
+
+        function togglePromptPreview() {
+            document.getElementById('prompt-preview-area').classList.toggle('show');
+        }
+
+        async function copyFormatPrompt() {
+            try {
+                await navigator.clipboard.writeText(FORMAT_GENERATION_PROMPT);
+                showToast("📋 표준 .md 생성 프롬프트가 클립보드에 복사되었습니다!");
+            } catch (err) {
+                const textarea = document.createElement('textarea');
+                textarea.value = FORMAT_GENERATION_PROMPT;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showToast("📋 표준 .md 생성 프롬프트가 클립보드에 복사되었습니다!");
+            }
+        }
+
+        function showToast(message, duration = 3000) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, duration);
+        }
+
+        function getLocalHistory() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function appendLocalHistory(record) {
+            const list = getLocalHistory();
+            list.push(record);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        }
+
+        function openHistoryScreen() {
+            switchScreen('screen-history');
+            renderHistoryRecords();
+        }
+
+        function renderHistoryRecords() {
+            const container = document.getElementById('history-content-container');
+            const list = getLocalHistory();
+
+            if (list.length === 0) {
+                container.innerHTML = '<p style="padding: 16px; color: var(--text-secondary);">아직 저장된 학습 기록이 없습니다. 문제를 풀고 저장해 보세요!</p>';
+                return;
+            }
+
+            let html = `<table class="history-table">
+                <thead>
+                    <tr>
+                        <th>일시</th>
+                        <th>과목</th>
+                        <th>모드</th>
+                        <th>점수</th>
+                        <th>정답률</th>
+                        <th>틀린 문제 번호</th>
+                    </tr>
+                </thead>
+                <tbody>`;
+
+            list.slice().reverse().forEach(item => {
+                html += `<tr>
+                    <td>${escapeHtmlText(item.date)}</td>
+                    <td>${escapeHtmlText(item.subject)}</td>
+                    <td>${escapeHtmlText(item.mode)}</td>
+                    <td>${escapeHtmlText(item.score)}</td>
+                    <td><strong>${escapeHtmlText(item.percentage)}</strong></td>
+                    <td>${escapeHtmlText(item.incorrects)}</td>
+                </tr>`;
+            });
+
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+
+        function clearLocalHistory() {
+            if (!confirm('저장된 학습 기록을 모두 삭제할까요?')) return;
+            localStorage.removeItem(STORAGE_KEY);
+            renderHistoryRecords();
+            showToast("학습 기록이 초기화되었습니다.");
+        }
+
+        function escapeHtmlText(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
+        function handleLocalFile(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            currentSubjectName = file.name;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                parseMarkdownAndStart(e.target.result, file.name);
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function cleanMarkdownText(str) {
+            return str
+                .replace(/<\/?details[^>]*>/gi, '')
+                .replace(/<summary>[\s\S]*?<\/summary>/gi, '')
+                .replace(/\*\*/g, '')
+                .replace(/`/g, '')
+                .trim();
+        }
+
+        function parseMarkdownAndStart(markdown, subjectName) {
+            const questions = [];
+            const parts = markdown.split(/##\s*📝\s*NO\./g);
+
+            for (let i = 1; i < parts.length; i++) {
+                const part = parts[i];
+                const lines = part.split('\n');
+                const noMatch = lines[0].trim().match(/^(\d+)/);
+                const number = noMatch ? parseInt(noMatch[1]) : i;
+
+                let qText = "";
+                let choices = [];
+                let correctAnswers = [];
+                let koQuestion = "";
+                let koChoices = {};
+                let explanationHtml = "";
+
+                let qEnglishIdx = part.indexOf('### 🇬🇧 Question (English)');
+                let detailsIdx = part.indexOf('<details>');
+                let explIdx = part.indexOf('### 📖 단어·숙어 및');
+
+                let questionAndChoicesPart = "";
+                if (detailsIdx !== -1) {
+                    questionAndChoicesPart = part.substring(qEnglishIdx !== -1 ? qEnglishIdx + '### 🇬🇧 Question (English)'.length : 0, detailsIdx);
+                } else {
+                    questionAndChoicesPart = part;
+                }
+
+                const subLines = questionAndChoicesPart.split('\n');
+                let isChoiceSection = false;
+                let qLines = [];
+
+                for (let line of subLines) {
+                    const trimmed = line.trim();
+                    const choiceMatch = trimmed.match(/^-\s*\*\*([A-E])\.\*\*\s*(.*)/);
+                    if (choiceMatch) {
+                        isChoiceSection = true;
+                        choices.push({ id: choiceMatch[1], text: choiceMatch[2].trim() });
+                    } else if (!isChoiceSection && trimmed && !trimmed.startsWith('###')) {
+                        qLines.push(trimmed);
+                    }
+                }
+                qText = qLines.join(' ');
+
+                if (detailsIdx !== -1) {
+                    let detailsEndIdx = part.indexOf('</details>', detailsIdx);
+                    let rawDetails = detailsEndIdx !== -1
+                        ? part.substring(detailsIdx + '<details>'.length, detailsEndIdx)
+                        : part.substring(detailsIdx + '<details>'.length);
+
+                    let ansMatch = rawDetails.match(/>\s*✅\s*\*\*정답:\*\*\s*\*\*`([A-E,\s]+)`\*\*/);
+                    if (ansMatch) {
+                        correctAnswers = ansMatch[1].split(',').map(s => s.trim().toUpperCase());
+                    }
+
+                    let cleanedDetails = rawDetails
+                        .replace(/<summary>[\s\S]*?<\/summary>/gi, '')
+                        .replace(/>\s*✅\s*\*\*정답:\*\*.*(\r?\n|$)/g, '')
+                        .replace(/<\/?details[^>]*>/gi, '')
+                        .trim();
+
+                    let detailLines = cleanedDetails.split('\n');
+                    let koQParagraphs = [];
+                    let isKoChoice = false;
+
+                    for (let dLine of detailLines) {
+                        const trimmedD = dLine.trim();
+                        if (!trimmedD) continue;
+                        if (trimmedD.startsWith('*(※') || trimmedD.startsWith('(※')) continue;
+
+                        let koChoiceMatch = trimmedD.match(/^-\s*\*\*([A-E])\.\*\*\s*(.*)/);
+                        if (koChoiceMatch) {
+                            isKoChoice = true;
+                            koChoices[koChoiceMatch[1]] = cleanMarkdownText(koChoiceMatch[2]);
+                        } else if (!isKoChoice) {
+                            koQParagraphs.push(cleanMarkdownText(trimmedD));
+                        }
+                    }
+                    koQuestion = koQParagraphs.join(' ');
+                }
+
+                if (explIdx !== -1) {
+                    let firstNewline = part.indexOf('\n', explIdx);
+                    let rawExpl = firstNewline !== -1 ? part.substring(firstNewline + 1).trim() : '';
+                    explanationHtml = formatExplanationToHtml(rawExpl);
+                }
+
+                if (choices.length > 0 && correctAnswers.length > 0) {
+                    questions.push({
+                        number: number,
+                        question: qText,
+                        choices: choices,
+                        correctAnswers: correctAnswers,
+                        koQuestion: koQuestion,
+                        koChoices: koChoices,
+                        explanationHtml: explanationHtml
+                    });
+                }
+            }
+
+            if (questions.length === 0) {
+                showToast("파싱된 문제가 없습니다. 규격 프롬프트 형식으로 생성된 .md 파일인지 확인해 주세요.");
+                return;
+            }
+
+            const isShuffle = document.getElementById('chk-shuffle').checked;
+            if (isShuffle) {
+                currentQuestions = questions;
+                shuffleArray(currentQuestions);
+            } else {
+                const startNumVal = parseInt(document.getElementById('input-start-number').value, 10) || 1;
+                const filtered = questions.filter(q => q.number >= startNumVal);
+                if (filtered.length === 0) {
+                    showToast(`NO. ${startNumVal} 이상의 문제가 없어 1번부터 시작합니다.`);
+                    currentQuestions = questions;
+                } else {
+                    currentQuestions = filtered;
+                    if (startNumVal > 1) {
+                        showToast(`NO. ${filtered[0].number}번 문제부터 시작합니다. (총 ${filtered.length}문항)`);
+                    }
+                }
+            }
+
+            currentIndex = 0;
+            scoreCorrect = 0;
+            scoreIncorrect = 0;
+            incorrectQuestionsList = [];
+            isRetryMode = false;
+            inlineTranslationActive = false;
+            fullTranslationBoxActive = false;
+
+            switchScreen('screen-quiz');
+            renderQuestion();
+        }
+
+        function formatExplanationToHtml(rawText) {
+            let html = rawText
+                .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+                .replace(/`([^`]+)`/g, '<code>$1</code>');
+            
+            const lines = html.split('\n');
+            let resultHtml = '';
+            let inList = false;
+
+            for (let line of lines) {
+                let trimmed = line.trim();
+                if (!trimmed) continue;
+                if (/^-{3,}$/.test(trimmed)) continue;
+
+                if (trimmed.startsWith('- ')) {
+                    if (!inList) {
+                        resultHtml += '<ul>';
+                        inList = true;
+                    }
+                    let itemText = trimmed.substring(2).trim();
+                    resultHtml += `<li>${itemText}</li>`;
+                } else {
+                    if (inList) {
+                        resultHtml += '</ul>';
+                        inList = false;
+                    }
+                    if (trimmed.startsWith('<strong>') && trimmed.endsWith('</strong>')) {
+                        resultHtml += `<p style="margin-top: 10px; margin-bottom: 4px; font-weight: bold; color: var(--primary);">${trimmed}</p>`;
+                    } else {
+                        resultHtml += `<p style="margin-bottom: 6px;">${trimmed}</p>`;
+                    }
+                }
+            }
+            if (inList) {
+                resultHtml += '</ul>';
+            }
+            return resultHtml;
+        }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function switchScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            stopTTS();
+        }
+
+        function goHome() {
+            stopTTS();
+            switchScreen('screen-home');
+        }
+
+        function renderQuestion() {
+            if (currentIndex >= currentQuestions.length) {
+                showResultScreen();
+                return;
+            }
+
+            isAnswerSubmitted = false;
+            const q = currentQuestions[currentIndex];
+
+            document.getElementById('quiz-progress').textContent = `진행 ${currentIndex + 1} / ${currentQuestions.length} (NO.${q.number})`;
+            document.getElementById('quiz-subject-name').textContent = currentSubjectName;
+            
+            document.getElementById('question-text').textContent = `Q${q.number}. ${q.question}`;
+            const inlineQEl = document.getElementById('inline-question-translation');
+            inlineQEl.textContent = q.koQuestion;
+            inlineQEl.className = `inline-translation ${inlineTranslationActive ? 'show' : ''}`;
+
+            const fullBox = document.getElementById('full-translation-box');
+            document.getElementById('full-translation-question').textContent = q.koQuestion;
+            const fullChoicesEl = document.getElementById('full-translation-choices');
+            fullChoicesEl.innerHTML = q.choices.map(c => {
+                const koText = q.koChoices[c.id] || '';
+                return koText ? `<li><strong>${c.id}.</strong> ${koText}</li>` : '';
+            }).join('');
+            fullBox.className = `full-translation-box ${fullTranslationBoxActive ? 'show' : ''}`;
+
+            updateControlButtons();
+
+            const isMultiple = q.correctAnswers.length > 1;
+            const choicesContainer = document.getElementById('choices-container');
+            choicesContainer.innerHTML = '';
+
+            q.choices.forEach(c => {
+                const koChoiceText = q.koChoices[c.id] || '';
+                const label = document.createElement('label');
+                label.className = 'choice-label';
+                label.innerHTML = `
+                    <input type="${isMultiple ? 'checkbox' : 'radio'}" name="quiz-choice" value="${c.id}">
+                    <div style="flex: 1;">
+                        <div><strong>${c.id}.</strong> ${c.text}</div>
+                        <div class="choice-inline-translation ${inlineTranslationActive ? 'show' : ''}">${koChoiceText}</div>
+                    </div>
+                `;
+                choicesContainer.appendChild(label);
+            });
+
+            resetTypingPractice();
+
+            const explBox = document.getElementById('explanation-box');
+            document.getElementById('explanation-content').innerHTML = q.explanationHtml;
+            explBox.classList.remove('show');
+
+            document.getElementById('feedback-container').innerHTML = '';
+            document.getElementById('btn-submit').style.display = 'inline-flex';
+            document.getElementById('btn-next').style.display = 'none';
+
+            if (document.getElementById('tts-auto').checked) {
+                startTTS('en');
+            }
+        }
+
+        function updateControlButtons() {
+            const btnInline = document.getElementById('btn-toggle-inline');
+            btnInline.textContent = `🇰🇷 1:1 인라인 번역 보기 (${inlineTranslationActive ? 'ON' : 'OFF'})`;
+            btnInline.classList.toggle('active-toggle', inlineTranslationActive);
+
+            const btnFull = document.getElementById('btn-toggle-full');
+            btnFull.textContent = `🇰🇷 번역 전체 박스 (${fullTranslationBoxActive ? '접기' : '펼치기'})`;
+            btnFull.classList.toggle('active-toggle', fullTranslationBoxActive);
+
+            const btnTyping = document.getElementById('btn-toggle-typing');
+            btnTyping.textContent = `⌨️ 타이핑 연습 (${typingModeActive ? 'ON' : 'OFF'})`;
+            btnTyping.classList.toggle('active-toggle', typingModeActive);
+        }
+
+        function toggleInlineTranslation() {
+            inlineTranslationActive = !inlineTranslationActive;
+            updateControlButtons();
+            document.getElementById('inline-question-translation').classList.toggle('show', inlineTranslationActive);
+            document.querySelectorAll('.choice-inline-translation').forEach(el => {
+                el.classList.toggle('show', inlineTranslationActive);
+            });
+        }
+
+        function toggleFullTranslationBox() {
+            fullTranslationBoxActive = !fullTranslationBoxActive;
+            updateControlButtons();
+            document.getElementById('full-translation-box').classList.toggle('show', fullTranslationBoxActive);
+        }
+
+        function toggleTypingMode() {
+            typingModeActive = !typingModeActive;
+            updateControlButtons();
+
+            const box = document.getElementById('typing-box');
+            box.classList.toggle('show', typingModeActive);
+            if (typingModeActive) {
+                resetTypingPractice();
+                setTimeout(() => document.getElementById('typing-input').focus(), 50);
+            }
+        }
+
+        function resetTypingPractice() {
+            const q = currentQuestions[currentIndex];
+            if (!q) return;
+
+            const scope = document.getElementById('typing-scope').value;
+            typingQuestionPart = q.question.replace(/\s+/g, ' ').trim();
+
+            if (scope === 'both') {
+                typingAnswerPart = q.choices
+                    .filter(c => q.correctAnswers.includes(c.id))
+                    .map(c => c.text.replace(/\s+/g, ' ').trim())
+                    .join(' / ');
+                typingFullTarget = `${typingQuestionPart}\n${typingAnswerPart}`;
+            } else {
+                typingAnswerPart = '';
+                typingFullTarget = typingQuestionPart;
+            }
+
+            typingStartTime = null;
+            typingCompleted = false;
+            const inputEl = document.getElementById('typing-input');
+            inputEl.value = '';
+            document.getElementById('typing-cpm').textContent = '0 CPM';
+            document.getElementById('typing-acc').textContent = '100%';
+            renderTypingComparison('');
+        }
+
+        function renderTypingComparison(rawTyped) {
+            const targetEl = document.getElementById('typing-target');
+            const normalizedTyped = rawTyped.replace(/\r?\n/g, '\n');
+
+            let html = `<div><span class="typing-section-badge badge-q">Question</span>`;
+
+            for (let i = 0; i < typingQuestionPart.length; i++) {
+                const targetChar = escapeHtml(typingQuestionPart[i]);
+                if (i < normalizedTyped.length) {
+                    if (normalizedTyped[i] === typingQuestionPart[i]) {
+                        html += `<span class="char-correct">${targetChar}</span>`;
+                    } else {
+                        html += `<span class="char-incorrect">${targetChar}</span>`;
+                    }
+                } else if (i === normalizedTyped.length) {
+                    html += `<span class="char-current">${targetChar}</span>`;
+                } else {
+                    html += `<span>${targetChar}</span>`;
+                }
+            }
+            html += `</div>`;
+
+            if (typingAnswerPart) {
+                html += `<div class="typing-answer-divider"><span class="typing-section-badge badge-a">Answer</span>`;
+                const offset = typingQuestionPart.length + 1;
+                for (let j = 0; j < typingAnswerPart.length; j++) {
+                    const globalIdx = offset + j;
+                    const targetChar = escapeHtml(typingAnswerPart[j]);
+                    if (globalIdx < normalizedTyped.length) {
+                        if (normalizedTyped[globalIdx] === typingAnswerPart[j]) {
+                            html += `<span class="char-correct">${targetChar}</span>`;
+                        } else {
+                            html += `<span class="char-incorrect">${targetChar}</span>`;
+                        }
+                    } else if (globalIdx === normalizedTyped.length) {
+                        html += `<span class="char-current">${targetChar}</span>`;
+                    } else {
+                        html += `<span>${targetChar}</span>`;
+                    }
+                }
+                html += `</div>`;
+            }
+
+            targetEl.innerHTML = html;
+        }
+
+        function handleTypingInput() {
+            const inputEl = document.getElementById('typing-input');
+            const typed = inputEl.value.replace(/\r?\n/g, '\n');
+
+            if (!typingStartTime && typed.length > 0) {
+                typingStartTime = Date.now();
+            }
+
+            renderTypingComparison(typed);
+
+            let correctCount = 0;
+            const maxLen = Math.min(typed.length, typingFullTarget.length);
+            for (let i = 0; i < maxLen; i++) {
+                const isBoundary = typingAnswerPart && i === typingQuestionPart.length;
+                if (isBoundary && (typed[i] === '\n' || typed[i] === ' ')) {
+                    correctCount++;
+                } else if (typed[i] === typingFullTarget[i]) {
+                    correctCount++;
+                }
+            }
+
+            const accuracy = typed.length > 0 ? Math.round((correctCount / typed.length) * 100) : 100;
+            document.getElementById('typing-acc').textContent = `${accuracy}%`;
+
+            if (typingStartTime && typed.length > 0) {
+                const elapsedMinutes = (Date.now() - typingStartTime) / 60000;
+                const cpm = elapsedMinutes > 0 ? Math.round(correctCount / elapsedMinutes) : 0;
+                document.getElementById('typing-cpm').textContent = `${cpm} CPM`;
+            }
+
+            if (!typingCompleted && typed.length === typingFullTarget.length && correctCount === typingFullTarget.length) {
+                typingCompleted = true;
+                showToast("✨ 타이핑 완료! 완벽하게 입력하셨습니다.");
+            }
+        }
+
+        function escapeHtml(ch) {
+            if (ch === '&') return '&amp;';
+            if (ch === '<') return '&lt;';
+            if (ch === '>') return '&gt;';
+            return ch;
+        }
+
+        function submitAnswer() {
+            if (isAnswerSubmitted) return;
+            isAnswerSubmitted = true;
+
+            const q = currentQuestions[currentIndex];
+            const inputs = document.querySelectorAll('input[name="quiz-choice"]');
+            const selected = [];
+            inputs.forEach(inp => {
+                if (inp.checked) selected.push(inp.value);
+            });
+
+            if (selected.length === 0) {
+                isAnswerSubmitted = false;
+                showToast("정답을 선택해주세요.");
+                return;
+            }
+
+            const sortedSelected = [...selected].sort();
+            const sortedCorrect = [...q.correctAnswers].sort();
+            const isCorrect = sortedSelected.length === sortedCorrect.length && sortedSelected.every((val, idx) => val === sortedCorrect[idx]);
+
+            const feedbackContainer = document.getElementById('feedback-container');
+            if (isCorrect) {
+                scoreCorrect++;
+                feedbackContainer.innerHTML = `<div class="feedback-box correct">🎉 정답입니다! (${q.correctAnswers.join(', ')})</div>`;
+            } else {
+                scoreIncorrect++;
+                incorrectQuestionsList.push(q);
+                feedbackContainer.innerHTML = `<div class="feedback-box incorrect">❌ 틀렸습니다. 정답은 <strong>${q.correctAnswers.join(', ')}</strong> 입니다.</div>`;
+            }
+
+            inputs.forEach(inp => {
+                const parent = inp.closest('.choice-label');
+                if (q.correctAnswers.includes(inp.value)) {
+                    parent.classList.add('correct-choice');
+                } else if (inp.checked) {
+                    parent.classList.add('incorrect-choice');
+                }
+            });
+
+            document.getElementById('explanation-box').classList.add('show');
+            document.getElementById('btn-submit').style.display = 'none';
+            document.getElementById('btn-next').style.display = 'inline-flex';
+
+            stopTTS();
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            renderQuestion();
+        }
+
+        function getFormattedNow() {
+            const now = new Date();
+            const pad = n => String(n).padStart(2, '0');
+            return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+        }
+
+        function saveProgressLocally() {
+            const answeredTotal = scoreCorrect + scoreIncorrect;
+            if (answeredTotal === 0) {
+                showToast("먼저 최소 1문제 이상 정답을 제출해 주세요.");
+                return;
+            }
+
+            const percentage = Math.round((scoreCorrect / answeredTotal) * 100);
+            const firstNo = currentQuestions[0] ? currentQuestions[0].number : 1;
+
+            appendLocalHistory({
+                date: getFormattedNow(),
+                subject: currentSubjectName,
+                mode: isRetryMode ? `오답 중간 저장 (${answeredTotal}문항)` : `중간 저장 (NO.${firstNo}~ / ${answeredTotal}문항)`,
+                score: `${scoreCorrect}/${answeredTotal}`,
+                percentage: `${percentage}%`,
+                incorrects: incorrectQuestionsList.map(q => q.number).join(', ') || "없음"
+            });
+
+            showToast(`💾 ${answeredTotal}문항 학습 기록이 브라우저에 저장되었습니다!`);
+        }
+
+        function showResultScreen() {
+            stopTTS();
+            switchScreen('screen-result');
+
+            const total = currentQuestions.length;
+            const percentage = total > 0 ? Math.round((scoreCorrect / total) * 100) : 0;
+
+            document.getElementById('result-subject-info').textContent = currentSubjectName + (isRetryMode ? " (오답 다시 풀기)" : "");
+            document.getElementById('score-percentage').textContent = `${percentage}%`;
+            document.getElementById('score-fraction').textContent = `${scoreCorrect} / ${total}`;
+            document.getElementById('correct-count').textContent = scoreCorrect;
+            document.getElementById('incorrect-count').textContent = scoreIncorrect;
+
+            const retryBtn = document.getElementById('btn-retry-incorrect');
+            const reviewContainer = document.getElementById('incorrect-review-container');
+            const incorrectListEl = document.getElementById('incorrect-list');
+
+            if (incorrectQuestionsList.length > 0 && !isRetryMode) {
+                retryBtn.style.display = 'inline-flex';
+                reviewContainer.style.display = 'block';
+                incorrectListEl.innerHTML = '';
+                incorrectQuestionsList.forEach(q => {
+                    const div = document.createElement('div');
+                    div.className = 'incorrect-item';
+                    div.innerHTML = `<strong>NO. ${q.number}</strong>: ${escapeHtmlText(q.question.substring(0, 75))}... (정답: ${q.correctAnswers.join(', ')})`;
+                    incorrectListEl.appendChild(div);
+                });
+            } else {
+                retryBtn.style.display = 'none';
+                reviewContainer.style.display = 'none';
+            }
+
+            const firstNo = currentQuestions[0] ? currentQuestions[0].number : 1;
+            appendLocalHistory({
+                date: getFormattedNow(),
+                subject: currentSubjectName,
+                mode: isRetryMode ? "오답 다시 풀기" : (firstNo > 1 ? `NO.${firstNo}~ 풀이` : "전체 풀이"),
+                score: `${scoreCorrect}/${total}`,
+                percentage: `${percentage}%`,
+                incorrects: incorrectQuestionsList.map(q => q.number).join(', ') || "없음"
+            });
+            showToast("학습 기록이 브라우저에 자동 저장되었습니다.");
+        }
+
+        function retryIncorrect() {
+            if (incorrectQuestionsList.length === 0) return;
+            currentQuestions = [...incorrectQuestionsList];
+            currentIndex = 0;
+            scoreCorrect = 0;
+            scoreIncorrect = 0;
+            incorrectQuestionsList = [];
+            isRetryMode = true;
+            switchScreen('screen-quiz');
+            renderQuestion();
+        }
+
+        function startTTS(lang = 'en') {
+            if (!synth) {
+                showToast("이 브라우저는 음성 합성을 지원하지 않습니다.");
+                return;
+            }
+            if (synth.speaking) {
+                synth.cancel();
+            }
+
+            const q = currentQuestions[currentIndex];
+            if (!q) return;
+
+            let textToRead = "";
+            if (lang === 'en') {
+                textToRead = `Question ${q.number}. ${q.question}. `;
+                q.choices.forEach(c => {
+                    textToRead += `Option ${c.id}. ${c.text}. `;
+                });
+            } else {
+                textToRead = `문제 ${q.number}. ${q.koQuestion}. `;
+                q.choices.forEach(c => {
+                    const koChoiceText = q.koChoices[c.id] || '';
+                    if (koChoiceText) {
+                        textToRead += `보기 ${c.id}. ${koChoiceText}. `;
+                    }
+                });
+            }
+
+            const utterance = new SpeechSynthesisUtterance(textToRead);
+            utterance.lang = lang === 'en' ? 'en-US' : 'ko-KR';
+            utterance.rate = parseFloat(document.getElementById('tts-rate').value);
+
+            utterance.onstart = () => { ttsSpeaking = true; };
+            utterance.onend = () => { ttsSpeaking = false; };
+            utterance.onerror = () => { ttsSpeaking = false; };
+
+            synth.speak(utterance);
+        }
+
+        function stopTTS() {
+            if (synth && synth.speaking) {
+                synth.cancel();
+            }
+            ttsSpeaking = false;
+        }
+
+        function updateTTSRate() {
+            if (ttsSpeaking) {
+                stopTTS();
+                startTTS('en');
+            }
+        }
+    </script>
+</body>
+</html>

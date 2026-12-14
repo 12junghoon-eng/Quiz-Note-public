@@ -12,11 +12,44 @@
             --error: #ea001c;
             --bg: #f3f3f3;
             --card-bg: #ffffff;
+            --surface-sub: #f8f9fa;
             --text: #181818;
             --text-secondary: #706e6b;
             --border: #dddbda;
+            --input-bg: #ffffff;
+            --inline-trans-bg: #f5f9ff;
+            --inline-trans-text: #0366d6;
+            --full-trans-bg: #f0f7ff;
+            --full-trans-border: #cce4ff;
+            --private-bg: #f0f7ff;
+            --private-border: #90cdf4;
+            --typing-bg: #fafbfc;
+            --typing-border: #d0d7de;
             --radius: 8px;
             --shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        body.dark-mode {
+            --primary: #38bdf8;
+            --primary-hover: #0284c7;
+            --success: #4ade80;
+            --error: #f87171;
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --surface-sub: #273549;
+            --text: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border: #334155;
+            --input-bg: #0f172a;
+            --inline-trans-bg: rgba(56, 189, 248, 0.12);
+            --inline-trans-text: #7dd3fc;
+            --full-trans-bg: #17253b;
+            --full-trans-border: #2b4c7e;
+            --private-bg: #17253b;
+            --private-border: #2b4c7e;
+            --typing-bg: #162032;
+            --typing-border: #334155;
+            --shadow: 0 4px 16px rgba(0,0,0,0.4);
         }
 
         * {
@@ -31,6 +64,7 @@
             color: var(--text);
             line-height: 1.6;
             padding: 20px;
+            transition: background-color 0.2s, color 0.2s;
         }
 
         .container {
@@ -39,23 +73,32 @@
         }
 
         header {
-            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             margin-bottom: 24px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-title-wrap {
+            text-align: left;
         }
 
         header h1 {
             color: var(--primary);
-            font-size: 1.8rem;
-            margin-bottom: 8px;
+            font-size: 1.75rem;
+            margin-bottom: 4px;
         }
 
         header p {
             color: var(--text-secondary);
-            font-size: 0.95rem;
+            font-size: 0.92rem;
         }
 
         .card {
             background: var(--card-bg);
+            border: 1px solid var(--border);
             border-radius: var(--radius);
             box-shadow: var(--shadow);
             padding: 24px;
@@ -88,8 +131,8 @@
         .private-panel {
             margin-top: 14px;
             padding: 16px;
-            background: #f0f7ff;
-            border: 1.5px solid #90cdf4;
+            background: var(--private-bg);
+            border: 1.5px solid var(--private-border);
             border-radius: var(--radius);
             display: none;
         }
@@ -97,25 +140,13 @@
             display: block;
         }
 
-        .private-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr 0.7fr;
-            gap: 8px;
-            margin-bottom: 10px;
-        }
-        @media (max-width: 600px) {
-            .private-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
         .private-input {
             width: 100%;
             padding: 8px 10px;
-            border: 1px solid #cbd5e1;
+            border: 1px solid var(--border);
             border-radius: 6px;
             font-size: 0.9rem;
-            background: #ffffff;
+            background: var(--input-bg);
             color: var(--text);
         }
         .private-input:focus {
@@ -127,7 +158,7 @@
             display: block;
             font-size: 0.8rem;
             font-weight: 600;
-            color: #1e3a5f;
+            color: var(--primary);
             margin-bottom: 4px;
         }
 
@@ -140,7 +171,7 @@
 
         .file-upload-box {
             border: 2px dashed var(--primary);
-            background: rgba(1, 118, 211, 0.03);
+            background: rgba(1, 118, 211, 0.04);
             padding: 28px 20px;
             text-align: center;
             border-radius: var(--radius);
@@ -149,14 +180,14 @@
             transition: all 0.2s;
         }
         .file-upload-box:hover {
-            background: rgba(1, 118, 211, 0.07);
+            background: rgba(56, 189, 248, 0.1);
             transform: translateY(-1px);
         }
 
         .prompt-helper-box {
             margin-top: 16px;
             padding: 14px 16px;
-            background: #f8f9fa;
+            background: var(--surface-sub);
             border: 1px solid var(--border);
             border-radius: var(--radius);
         }
@@ -183,7 +214,7 @@
         .prompt-preview-area {
             display: none;
             margin-top: 12px;
-            background: #ffffff;
+            background: var(--input-bg);
             border: 1px solid var(--border);
             border-radius: 6px;
             padding: 12px;
@@ -191,7 +222,7 @@
             font-size: 0.82rem;
             line-height: 1.55;
             white-space: pre-wrap;
-            color: #24292f;
+            color: var(--text);
             max-height: 260px;
             overflow-y: auto;
         }
@@ -202,7 +233,7 @@
         .options-group {
             margin: 14px 0 4px;
             padding: 14px 16px;
-            background: #f8f9fa;
+            background: var(--surface-sub);
             border: 1px solid var(--border);
             border-radius: var(--radius);
             display: flex;
@@ -233,69 +264,81 @@
             border-radius: 6px;
             font-size: 0.95rem;
             text-align: center;
+            background: var(--input-bg);
+            color: var(--text);
         }
         .start-num-input:focus {
             outline: none;
             border-color: var(--primary);
         }
         .start-num-input:disabled {
-            background: #e9ecef;
-            color: #adb5bd;
+            opacity: 0.5;
             cursor: not-allowed;
         }
 
         .btn {
             background-color: var(--primary);
-            color: white;
+            color: #ffffff;
             border: none;
             padding: 10px 20px;
             border-radius: var(--radius);
             font-size: 1rem;
             font-weight: 600;
             cursor: pointer;
-            transition: background 0.2s;
+            transition: background 0.2s, opacity 0.2s;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
         }
+        body.dark-mode .btn {
+            color: #0f172a;
+        }
 
         .btn:hover {
             background-color: var(--primary-hover);
         }
+        body.dark-mode .btn:hover {
+            color: #ffffff;
+        }
 
         .btn-secondary {
-            background-color: #706e6b;
+            background-color: #64748b;
+            color: #ffffff !important;
         }
         .btn-secondary:hover {
-            background-color: #514f4d;
+            background-color: #475569;
         }
 
         .btn-success {
             background-color: var(--success);
+            color: #ffffff !important;
+        }
+        body.dark-mode .btn-success {
+            color: #052e16 !important;
         }
         .btn-success:hover {
-            background-color: #236538;
+            opacity: 0.9;
         }
 
         .btn-outline {
             background: transparent;
             border: 1px solid var(--border);
-            color: var(--text);
+            color: var(--text) !important;
         }
         .btn-outline:hover {
-            background: var(--bg);
+            background: var(--surface-sub);
         }
         .btn-outline.active-toggle {
-            background: #e8f3ff;
+            background: rgba(56, 189, 248, 0.16);
             border-color: var(--primary);
-            color: var(--primary);
+            color: var(--primary) !important;
             font-weight: 600;
         }
         .btn-outline.git-connected {
-            background: #e6f4ea;
+            background: rgba(46, 132, 74, 0.14);
             border-color: var(--success);
-            color: var(--success);
+            color: var(--success) !important;
             font-weight: 600;
         }
 
@@ -317,21 +360,21 @@
         }
 
         .history-table th {
-            background: #f8f9fa;
+            background: var(--surface-sub);
             color: var(--text);
             font-weight: 700;
             white-space: nowrap;
         }
 
         .history-table tr:nth-child(even) {
-            background: #fcfcfc;
+            background: rgba(148, 163, 184, 0.05);
         }
 
         .quiz-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             font-size: 0.9rem;
             color: var(--text-secondary);
             border-bottom: 1px solid var(--border);
@@ -347,6 +390,14 @@
             flex-wrap: wrap;
         }
 
+        .study-tools-body {
+            display: block;
+            margin-bottom: 14px;
+        }
+        .study-tools-body.collapsed {
+            display: none;
+        }
+
         .question-title {
             font-size: 1.18rem;
             font-weight: 700;
@@ -357,8 +408,8 @@
 
         .inline-translation {
             font-size: 0.95rem;
-            color: #0366d6;
-            background: #f5f9ff;
+            color: var(--inline-trans-text);
+            background: var(--inline-trans-bg);
             padding: 10px 14px;
             border-left: 3px solid var(--primary);
             border-radius: 4px;
@@ -372,7 +423,7 @@
 
         .choice-inline-translation {
             font-size: 0.88rem;
-            color: #0366d6;
+            color: var(--inline-trans-text);
             margin-top: 5px;
             font-weight: normal;
             display: none;
@@ -385,10 +436,10 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            background: #f8f9fa;
+            background: var(--surface-sub);
             padding: 8px 12px;
             border-radius: var(--radius);
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             border: 1px solid var(--border);
             font-size: 0.85rem;
             flex-wrap: wrap;
@@ -398,12 +449,14 @@
             padding: 4px 8px;
             border-radius: 4px;
             border: 1px solid var(--border);
+            background: var(--input-bg);
+            color: var(--text);
         }
 
         .translation-controls {
             display: flex;
             gap: 8px;
-            margin-bottom: 18px;
+            margin-bottom: 6px;
             flex-wrap: wrap;
         }
 
@@ -423,12 +476,13 @@
             border-radius: var(--radius);
             cursor: pointer;
             transition: all 0.2s;
-            background: #fff;
+            background: var(--card-bg);
+            color: var(--text);
         }
 
         .choice-label:hover {
             border-color: var(--primary);
-            background: rgba(1, 118, 211, 0.02);
+            background: rgba(56, 189, 248, 0.06);
         }
 
         .choice-label input {
@@ -437,17 +491,17 @@
 
         .choice-label.correct-choice {
             border-color: var(--success);
-            background: rgba(46, 132, 74, 0.08);
+            background: rgba(46, 132, 74, 0.14);
         }
 
         .choice-label.incorrect-choice {
             border-color: var(--error);
-            background: rgba(234, 0, 28, 0.08);
+            background: rgba(234, 0, 28, 0.14);
         }
 
         .typing-box {
-            background: #fafbfc;
-            border: 1px solid #d0d7de;
+            background: var(--typing-bg);
+            border: 1px solid var(--typing-border);
             border-radius: var(--radius);
             padding: 16px;
             margin-bottom: 20px;
@@ -473,7 +527,7 @@
         }
 
         .typing-target-display {
-            background: #ffffff;
+            background: var(--input-bg);
             border: 1px solid var(--border);
             border-radius: 6px;
             padding: 12px 14px;
@@ -495,19 +549,19 @@
             vertical-align: middle;
         }
         .badge-q {
-            background: #e8f3ff;
-            color: #0176d3;
+            background: rgba(1, 118, 211, 0.15);
+            color: var(--primary);
         }
         .badge-a {
-            background: #e6f4ea;
-            color: #2e844a;
+            background: rgba(46, 132, 74, 0.15);
+            color: var(--success);
         }
 
         .typing-answer-divider {
             display: block;
             margin-top: 8px;
             padding-top: 8px;
-            border-top: 1px dashed #d0d7de;
+            border-top: 1px dashed var(--border);
         }
 
         .char-correct {
@@ -515,11 +569,19 @@
             background-color: #dafbe1;
             border-radius: 2px;
         }
+        body.dark-mode .char-correct {
+            color: #86efac;
+            background-color: rgba(34, 197, 94, 0.25);
+        }
         .char-incorrect {
             color: #cf222e;
             background-color: #ffebe9;
             text-decoration: underline;
             border-radius: 2px;
+        }
+        body.dark-mode .char-incorrect {
+            color: #fca5a5;
+            background-color: rgba(239, 68, 68, 0.28);
         }
         .char-current {
             border-bottom: 2px solid var(--primary);
@@ -530,6 +592,8 @@
             padding: 10px 12px;
             border: 1.5px solid var(--primary);
             border-radius: 6px;
+            background: var(--input-bg);
+            color: var(--text);
             font-family: "Consolas", "Monaco", "Courier New", monospace;
             font-size: 0.95rem;
             resize: vertical;
@@ -537,12 +601,12 @@
         }
         .typing-input:focus {
             outline: none;
-            box-shadow: 0 0 0 3px rgba(1, 118, 211, 0.15);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
         }
 
         .full-translation-box {
-            background: #f0f7ff;
-            border: 1px solid #cce4ff;
+            background: var(--full-trans-bg);
+            border: 1px solid var(--full-trans-border);
             border-radius: var(--radius);
             padding: 16px 18px;
             margin-bottom: 20px;
@@ -557,12 +621,12 @@
             color: var(--primary);
             margin-bottom: 10px;
             font-size: 0.95rem;
-            border-bottom: 1px solid #d6e9ff;
+            border-bottom: 1px solid var(--full-trans-border);
             padding-bottom: 6px;
         }
         .full-translation-question {
             font-weight: 700;
-            color: #181818;
+            color: var(--text);
             margin-bottom: 12px;
             line-height: 1.55;
         }
@@ -574,11 +638,11 @@
         }
         .full-translation-choices li {
             line-height: 1.5;
-            color: #2c2c2c;
+            color: var(--text);
         }
 
         .explanation-box {
-            background: #fff;
+            background: var(--surface-sub);
             border: 1px solid var(--border);
             border-radius: var(--radius);
             padding: 16px 18px;
@@ -614,12 +678,12 @@
             font-weight: 600;
         }
         .feedback-box.correct {
-            background: rgba(46, 132, 74, 0.1);
+            background: rgba(46, 132, 74, 0.15);
             color: var(--success);
             border: 1px solid var(--success);
         }
         .feedback-box.incorrect {
-            background: rgba(234, 0, 28, 0.1);
+            background: rgba(234, 0, 28, 0.15);
             color: var(--error);
             border: 1px solid var(--error);
         }
@@ -643,7 +707,7 @@
             height: 120px;
             border-radius: 50%;
             background: var(--primary);
-            color: white;
+            color: #ffffff;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -651,6 +715,9 @@
             margin: 0 auto 16px;
             font-size: 1.8rem;
             font-weight: bold;
+        }
+        body.dark-mode .score-circle {
+            color: #0f172a;
         }
 
         .score-circle span {
@@ -668,7 +735,7 @@
             border-bottom: 1px solid var(--border);
         }
         .incorrect-item:hover {
-            background: #f8f9fa;
+            background: var(--surface-sub);
         }
 
         .action-buttons {
@@ -683,8 +750,9 @@
             position: fixed;
             bottom: 20px;
             right: 20px;
-            background: #333;
-            color: white;
+            background: #1e293b;
+            color: #f8fafc;
+            border: 1px solid #334155;
             padding: 10px 20px;
             border-radius: var(--radius);
             box-shadow: var(--shadow);
@@ -696,8 +764,11 @@
 <body>
     <div class="container">
         <header>
-            <h1>시험 연습 플랫폼</h1>
-            <p>규격 마크다운(.md) 기반 스마트 학습 & 영문 필사 웹앱</p>
+            <div class="header-title-wrap">
+                <h1>시험 연습 플랫폼</h1>
+                <p>규격 마크다운(.md) 기반 스마트 학습 & 영문 필사 웹앱</p>
+            </div>
+            <button type="button" id="btn-theme-toggle" class="btn btn-outline" style="padding: 7px 14px; font-size: 0.88rem;" onclick="toggleDarkMode()">🌙 다크모드</button>
         </header>
 
         <!-- 1. HOME SCREEN -->
@@ -710,50 +781,34 @@
                         <button type="button" class="btn btn-outline" style="padding: 7px 14px; font-size: 0.9rem;" onclick="openHistoryScreen()">📊 학습 기록 보기</button>
                     </div>
                 </div>
-                <p style="color: var(--text-secondary); margin-bottom: 12px;">로컬 `.md` 파일을 열거나, GitHub Private 저장소(`Quiz-note`)의 `FSC.md` 및 학습 이력을 연동해 바로 학습하세요.</p>
+                <p style="color: var(--text-secondary); margin-bottom: 12px;">로컬 `.md` 파일을 열거나, GitHub Private 저장소의 `FSC.md` 및 `To_gemini/history.md` 기록을 연동해 학습하세요.</p>
 
-                <!-- Private 저장소 연동 패널 -->
+                <!-- Private 저장소 연동 패널 (토큰 1칸 간소화) -->
                 <div id="private-panel" class="private-panel">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:6px;">
-                        <strong style="color:#014486; font-size:0.96rem;">🔐 Private 저장소 문제집 & 이력 Git 동기화</strong>
+                        <strong style="color:var(--primary); font-size:0.96rem;">🔐 Private 문제집 & 학습 기록(history.md) 동기화</strong>
                         <span id="private-status-badge" style="font-size:0.8rem; color:var(--text-secondary);">토큰 미설정</span>
                     </div>
 
-                    <div class="private-grid">
-                        <div>
-                            <label class="private-label">Owner</label>
-                            <input type="text" id="priv-owner" class="private-input" value="12junghoon-eng">
-                        </div>
-                        <div>
-                            <label class="private-label">Private 저장소명</label>
-                            <input type="text" id="priv-repo" class="private-input" value="Quiz-note">
-                        </div>
-                        <div>
-                            <label class="private-label">Branch</label>
-                            <input type="text" id="priv-branch" class="private-input" value="main">
-                        </div>
-                    </div>
-
                     <div style="margin-bottom:10px;">
-                        <label class="private-label">GitHub Personal Access Token (Quiz-note Contents: Read & Write)</label>
+                        <label class="private-label">GitHub Personal Access Token</label>
                         <input type="password" id="priv-token" class="private-input" placeholder="github_pat_...">
                     </div>
 
                     <div class="private-actions" style="margin-bottom:12px;">
-                        <button type="button" class="btn" style="padding:7px 14px; font-size:0.88rem;" onclick="savePrivateConfigAndScan()">토큰 저장 & 문제집 목록 조회</button>
-                        <button type="button" class="btn btn-outline" style="padding:7px 12px; font-size:0.88rem; background:#fff;" onclick="clearPrivateConfig()">연동 해제</button>
+                        <button type="button" class="btn" style="padding:7px 14px; font-size:0.88rem;" onclick="savePrivateConfigAndScan()">토큰 저장 & 문제집 조회</button>
+                        <button type="button" class="btn btn-outline" style="padding:7px 12px; font-size:0.88rem;" onclick="clearPrivateConfig()">연동 해제</button>
                     </div>
 
-                    <div style="border-top:1px dashed #90cdf4; padding-top:12px;">
-                        <label class="private-label">📚 Private 저장소 내 `.md` 문제집 선택</label>
+                    <div style="border-top:1px dashed var(--private-border); padding-top:12px;">
+                        <label class="private-label">📚 문제집 선택</label>
                         <select id="priv-md-select" class="private-input" style="margin-bottom:10px;">
-                            <option value="To_gemini/FSC.md">To_gemini/FSC.md</option>
-                            <option value="FSC.md">FSC.md</option>
+                            <option value="To_gemini/FSC.md">FSC.md</option>
                         </select>
                         <div class="private-actions">
                             <button type="button" class="btn btn-success" style="padding:8px 16px; font-size:0.9rem;" onclick="loadSelectedPrivateMd()">🚀 선택한 문제집 바로 풀기</button>
-                            <button type="button" class="btn btn-outline" style="padding:8px 12px; font-size:0.88rem; background:#fff;" onclick="pullHistoryFromPrivateGit()">📥 Git 이력 가져오기</button>
-                            <button type="button" class="btn btn-outline" style="padding:8px 12px; font-size:0.88rem; background:#fff;" onclick="pushHistoryToPrivateGit()">📤 현재 이력 Git 저장</button>
+                            <button type="button" class="btn btn-outline" style="padding:8px 12px; font-size:0.88rem;" onclick="pullHistoryFromPrivateGit()">📥 history.md 가져오기</button>
+                            <button type="button" class="btn btn-outline" style="padding:8px 12px; font-size:0.88rem;" onclick="pushHistoryToPrivateGit()">📤 history.md 저장</button>
                         </div>
                     </div>
                 </div>
@@ -795,15 +850,15 @@
         <div id="screen-history" class="screen">
             <div class="card">
                 <div class="quiz-header">
-                    <h2 style="font-size: 1.25rem; color: var(--text);">📊 내 학습 기록 (브라우저 & Private Git 동기화)</h2>
+                    <h2 style="font-size: 1.25rem; color: var(--text);">📊 내 학습 기록 (To_gemini/history.md 동기화)</h2>
                     <div class="quiz-header-actions">
                         <button type="button" class="btn btn-outline" style="padding: 5px 12px; font-size: 0.85rem;" onclick="pullHistoryFromPrivateGit()">📥 Git 불러오기</button>
                         <button type="button" class="btn btn-outline" style="padding: 5px 12px; font-size: 0.85rem;" onclick="pushHistoryToPrivateGit()">📤 Git 저장</button>
-                        <button type="button" class="btn btn-outline" style="padding: 5px 12px; font-size: 0.85rem; color: var(--error); border-color: #f3c6cb;" onclick="clearLocalHistory()">🗑️ 초기화</button>
+                        <button type="button" class="btn btn-outline" style="padding: 5px 12px; font-size: 0.85rem; color: var(--error) !important; border-color: var(--error);" onclick="clearLocalHistory()">🗑️ 로컬 초기화</button>
                         <button type="button" class="btn" style="padding: 5px 14px; font-size: 0.85rem;" onclick="goHome()">처음으로</button>
                     </div>
                 </div>
-                <p style="font-size: 0.88rem; color: var(--text-secondary);">현재 기기에 저장된 풀이 내역입니다. Private 토큰이 연동되어 있으면 저장 시 GitHub에도 자동 반영됩니다.</p>
+                <p style="font-size: 0.88rem; color: var(--text-secondary);">기존 <code>To_gemini/history.md</code> 표와 자동으로 병합되어 누적 기록됩니다.</p>
                 <div id="history-content-container" class="history-table-wrapper"></div>
             </div>
         </div>
@@ -815,31 +870,35 @@
                     <span id="quiz-progress">진행 1 / 20</span>
                     <span id="quiz-subject-name">과목명</span>
                     <div class="quiz-header-actions">
+                        <button id="btn-toggle-tools" class="btn btn-outline" style="padding: 4px 9px; font-size: 0.8rem;" onclick="toggleStudyTools()">🛠️ 도구 숨기기</button>
                         <button class="btn btn-success" style="padding: 4px 10px; font-size: 0.8rem;" onclick="saveProgressLocally()">💾 중간 기록 저장</button>
                         <button class="btn btn-outline" style="padding: 4px 8px; font-size: 0.8rem;" onclick="goHome()">처음으로</button>
                     </div>
                 </div>
 
-                <div class="tts-toolbar">
-                    <span>🔊 TTS:</span>
-                    <button class="btn btn-outline" style="padding: 4px 8px; font-size: 0.8rem;" onclick="startTTS('en')">▶ 영문 듣기</button>
-                    <button class="btn btn-outline" style="padding: 4px 8px; font-size: 0.8rem;" onclick="startTTS('ko')">🇰🇷 번역 듣기</button>
-                    <button class="btn btn-outline" style="padding: 4px 8px; font-size: 0.8rem;" onclick="stopTTS()">⏹ 정지</button>
-                    <label>배속:</label>
-                    <select id="tts-rate" onchange="updateTTSRate()">
-                        <option value="0.8">0.8x</option>
-                        <option value="1.0" selected>1.0x</option>
-                        <option value="1.2">1.2x</option>
-                    </select>
-                    <label class="checkbox-label" style="font-size: 0.85rem; margin-left: auto;">
-                        <input type="checkbox" id="tts-auto"> 자동 낭독
-                    </label>
-                </div>
+                <!-- 접기/펼치기 가능한 TTS · 번역 · 타이핑 도구 영역 -->
+                <div id="study-tools-body" class="study-tools-body">
+                    <div class="tts-toolbar">
+                        <span>🔊 TTS:</span>
+                        <button class="btn btn-outline" style="padding: 4px 8px; font-size: 0.8rem;" onclick="startTTS('en')">▶ 영문 듣기</button>
+                        <button class="btn btn-outline" style="padding: 4px 8px; font-size: 0.8rem;" onclick="startTTS('ko')">🇰🇷 번역 듣기</button>
+                        <button class="btn btn-outline" style="padding: 4px 8px; font-size: 0.8rem;" onclick="stopTTS()">⏹ 정지</button>
+                        <label>배속:</label>
+                        <select id="tts-rate" onchange="updateTTSRate()">
+                            <option value="0.8">0.8x</option>
+                            <option value="1.0" selected>1.0x</option>
+                            <option value="1.2">1.2x</option>
+                        </select>
+                        <label class="checkbox-label" style="font-size: 0.85rem; margin-left: auto;">
+                            <input type="checkbox" id="tts-auto"> 자동 낭독
+                        </label>
+                    </div>
 
-                <div class="translation-controls">
-                    <button id="btn-toggle-inline" class="btn btn-outline" style="font-size: 0.88rem; padding: 6px 12px;" onclick="toggleInlineTranslation()">🇰🇷 1:1 인라인 번역 보기 (OFF)</button>
-                    <button id="btn-toggle-full" class="btn btn-outline" style="font-size: 0.88rem; padding: 6px 12px;" onclick="toggleFullTranslationBox()">🇰🇷 번역 전체 박스 펼치기</button>
-                    <button id="btn-toggle-typing" class="btn btn-outline" style="font-size: 0.88rem; padding: 6px 12px;" onclick="toggleTypingMode()">⌨️ 타이핑 연습 (OFF)</button>
+                    <div class="translation-controls">
+                        <button id="btn-toggle-inline" class="btn btn-outline" style="font-size: 0.88rem; padding: 6px 12px;" onclick="toggleInlineTranslation()">🇰🇷 1:1 인라인 번역 보기 (OFF)</button>
+                        <button id="btn-toggle-full" class="btn btn-outline" style="font-size: 0.88rem; padding: 6px 12px;" onclick="toggleFullTranslationBox()">🇰🇷 번역 전체 박스 펼치기</button>
+                        <button id="btn-toggle-typing" class="btn btn-outline" style="font-size: 0.88rem; padding: 6px 12px;" onclick="toggleTypingMode()">⌨️ 타이핑 연습 (OFF)</button>
+                    </div>
                 </div>
 
                 <div id="feedback-container"></div>
@@ -853,7 +912,7 @@
                     <div class="typing-header">
                         <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
                             <strong>⌨️ 영문 타이핑(필사) 연습</strong>
-                            <select id="typing-scope" onchange="resetTypingPractice()" style="padding: 3px 8px; border-radius: 4px; border: 1px solid var(--border); font-size: 0.82rem;">
+                            <select id="typing-scope" onchange="resetTypingPractice()" style="padding: 3px 8px; border-radius: 4px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text); font-size: 0.82rem;">
                                 <option value="question">지문만 치기</option>
                                 <option value="both" selected>지문 + 정답 보기 함께 치기</option>
                             </select>
@@ -920,6 +979,13 @@
         const STORAGE_KEY = 'quiz_note_public_history_v1';
         const PRIV_CFG_KEY = 'quiz_note_private_git_cfg_v1';
         const PRIV_LAST_FILE_KEY = 'quiz_note_private_last_file_v1';
+        const THEME_KEY = 'quiz_note_theme_v1';
+        const TOOLS_COLLAPSED_KEY = 'quiz_note_tools_collapsed_v1';
+
+        const GITHUB_OWNER = '12junghoon-eng';
+        const GITHUB_REPO = 'Quiz-note';
+        const GITHUB_BRANCH = 'main';
+        const HISTORY_MD_PATH = 'To_gemini/history.md';
 
         const FORMAT_GENERATION_PROMPT = `첨부한 시험 문제(PDF/텍스트/이미지)를 아래 마크다운(.md) 표준 규격에 맞춰 한 문제도 빠짐없이 변환해줘.
 코드 블록(\`\`\`markdown ... \`\`\`) 안에 전체 내용을 담아서 바로 .md 파일로 저장할 수 있게 출력해줘.
@@ -972,6 +1038,7 @@ Which HTTP status code indicates that a requested resource was not found on the 
         let inlineTranslationActive = false;
         let fullTranslationBoxActive = false;
         let typingModeActive = false;
+        let studyToolsCollapsed = localStorage.getItem(TOOLS_COLLAPSED_KEY) === '1';
 
         let typingQuestionPart = "";
         let typingAnswerPart = "";
@@ -983,28 +1050,73 @@ Which HTTP status code indicates that a requested resource was not found on the 
         let ttsSpeaking = false;
 
         window.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            syncStudyToolsUI();
             const previewEl = document.getElementById('prompt-preview-area');
             if (previewEl) previewEl.textContent = FORMAT_GENERATION_PROMPT;
             initPrivateSyncUI();
         });
 
-        /* ================= Private GitHub 저장소 연동 로직 ================= */
+        /* ================= 다크모드 전환 ================= */
+        function initTheme() {
+            const savedTheme = localStorage.getItem(THEME_KEY);
+            const isDark = savedTheme === 'dark';
+            document.body.classList.toggle('dark-mode', isDark);
+            updateThemeButton(isDark);
+        }
+
+        function toggleDarkMode() {
+            const isDark = !document.body.classList.contains('dark-mode');
+            document.body.classList.toggle('dark-mode', isDark);
+            localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+            updateThemeButton(isDark);
+        }
+
+        function updateThemeButton(isDark) {
+            const btn = document.getElementById('btn-theme-toggle');
+            if (btn) {
+                btn.textContent = isDark ? '☀️ 라이트모드' : '🌙 다크모드';
+            }
+        }
+
+        /* ================= 학습 도구(TTS·번역·타이핑) 접기/펼치기 ================= */
+        function syncStudyToolsUI() {
+            const body = document.getElementById('study-tools-body');
+            const btn = document.getElementById('btn-toggle-tools');
+            if (!body || !btn) return;
+            body.classList.toggle('collapsed', studyToolsCollapsed);
+            btn.textContent = studyToolsCollapsed ? '🛠️ 도구 펼치기' : '🛠️ 도구 숨기기';
+            btn.classList.toggle('active-toggle', !studyToolsCollapsed);
+        }
+
+        function toggleStudyTools() {
+            studyToolsCollapsed = !studyToolsCollapsed;
+            localStorage.setItem(TOOLS_COLLAPSED_KEY, studyToolsCollapsed ? '1' : '0');
+            syncStudyToolsUI();
+        }
+
+        /* ================= Private GitHub 저장소 & history.md 연동 로직 ================= */
         function getPrivateCfg() {
             try {
+                const parsed = JSON.parse(localStorage.getItem(PRIV_CFG_KEY) || '{}');
                 return {
-                    owner: '12junghoon-eng',
-                    repo: 'Quiz-note',
-                    branch: 'main',
-                    token: '',
-                    ...JSON.parse(localStorage.getItem(PRIV_CFG_KEY) || '{}')
+                    owner: GITHUB_OWNER,
+                    repo: GITHUB_REPO,
+                    branch: GITHUB_BRANCH,
+                    token: parsed.token || ''
                 };
             } catch (e) {
-                return { owner: '12junghoon-eng', repo: 'Quiz-note', branch: 'main', token: '' };
+                return { owner: GITHUB_OWNER, repo: GITHUB_REPO, branch: GITHUB_BRANCH, token: '' };
             }
         }
 
         function setPrivateCfg(cfg) {
-            localStorage.setItem(PRIV_CFG_KEY, JSON.stringify(cfg));
+            localStorage.setItem(PRIV_CFG_KEY, JSON.stringify({
+                owner: GITHUB_OWNER,
+                repo: GITHUB_REPO,
+                branch: GITHUB_BRANCH,
+                token: cfg.token || ''
+            }));
             updatePrivateBadge();
         }
 
@@ -1028,9 +1140,9 @@ Which HTTP status code indicates that a requested resource was not found on the 
             const statusBadge = document.getElementById('private-status-badge');
             if (cfg.token) {
                 topBtn.classList.add('git-connected');
-                topBtn.textContent = `🟢 Private 연동 (${cfg.repo})`;
+                topBtn.textContent = '🟢 Private 연동됨';
                 statusBadge.style.color = 'var(--success)';
-                statusBadge.textContent = customText || `연동됨 (${cfg.owner}/${cfg.repo})`;
+                statusBadge.textContent = customText || '연동됨';
             } else {
                 topBtn.classList.remove('git-connected');
                 topBtn.textContent = '🔐 Private 연동';
@@ -1041,9 +1153,6 @@ Which HTTP status code indicates that a requested resource was not found on the 
 
         function initPrivateSyncUI() {
             const cfg = getPrivateCfg();
-            document.getElementById('priv-owner').value = cfg.owner;
-            document.getElementById('priv-repo').value = cfg.repo;
-            document.getElementById('priv-branch').value = cfg.branch;
             document.getElementById('priv-token').value = cfg.token;
             updatePrivateBadge();
             if (cfg.token) {
@@ -1058,7 +1167,7 @@ Which HTTP status code indicates that a requested resource was not found on the 
         async function ghPrivateApi(path, options = {}) {
             const cfg = getPrivateCfg();
             if (!cfg.token) throw new Error('GitHub 토큰이 입력되지 않았습니다.');
-            const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/${path}`;
+            const url = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/${path}`;
             const res = await fetch(url, {
                 ...options,
                 headers: {
@@ -1075,14 +1184,9 @@ Which HTTP status code indicates that a requested resource was not found on the 
         }
 
         async function savePrivateConfigAndScan() {
-            const cfg = {
-                owner: document.getElementById('priv-owner').value.trim() || '12junghoon-eng',
-                repo: document.getElementById('priv-repo').value.trim() || 'Quiz-note',
-                branch: document.getElementById('priv-branch').value.trim() || 'main',
-                token: document.getElementById('priv-token').value.trim()
-            };
-            setPrivateCfg(cfg);
-            if (!cfg.token) {
+            const token = document.getElementById('priv-token').value.trim();
+            setPrivateCfg({ token });
+            if (!token) {
                 showToast('토큰을 입력해 주세요.');
                 return;
             }
@@ -1099,18 +1203,20 @@ Which HTTP status code indicates that a requested resource was not found on the 
         async function scanPrivateMdFiles() {
             const cfg = getPrivateCfg();
             if (!cfg.token) return;
-            updatePrivateBadge('⏳ 파일 목록 조회 중...');
+            updatePrivateBadge('⏳ 문제집 조회 중...');
             const found = [];
-            const dirs = ['', 'To_gemini'];
+            const dirs = ['To_gemini', ''];
+            const ignoreNames = new Set(['readme.md', 'gemini.md', 'history.md']);
+
             for (const dir of dirs) {
                 try {
-                    const p = dir ? `contents/${dir}?ref=${cfg.branch}&t=${Date.now()}` : `contents?ref=${cfg.branch}&t=${Date.now()}`;
+                    const p = dir ? `contents/${dir}?ref=${GITHUB_BRANCH}&t=${Date.now()}` : `contents?ref=${GITHUB_BRANCH}&t=${Date.now()}`;
                     const list = await ghPrivateApi(p);
                     if (Array.isArray(list)) {
                         list.forEach(item => {
                             const lower = item.name.toLowerCase();
-                            if (item.type === 'file' && lower.endsWith('.md') && lower !== 'readme.md' && lower !== 'gemini.md') {
-                                found.push(item.path);
+                            if (item.type === 'file' && lower.endsWith('.md') && !ignoreNames.has(lower)) {
+                                found.push({ path: item.path, label: item.name });
                             }
                         });
                     }
@@ -1120,10 +1226,11 @@ Which HTTP status code indicates that a requested resource was not found on the 
             const sel = document.getElementById('priv-md-select');
             const lastFile = localStorage.getItem(PRIV_LAST_FILE_KEY);
             if (found.length > 0) {
-                sel.innerHTML = found.map(path => `<option value="${path}" ${path === lastFile ? 'selected' : ''}>${path}</option>`).join('');
-                updatePrivateBadge(`✅ 연동됨 (${found.length}개 문제집 발견)`);
+                sel.innerHTML = found.map(f => `<option value="${f.path}" ${f.path === lastFile ? 'selected' : ''}>${f.label}</option>`).join('');
+                updatePrivateBadge(`✅ 연동됨 (${found.length}개 문제집)`);
             } else {
-                updatePrivateBadge('연동됨 (기본 경로 표시)');
+                sel.innerHTML = `<option value="To_gemini/FSC.md">FSC.md</option>`;
+                updatePrivateBadge('연동됨');
             }
         }
 
@@ -1137,16 +1244,53 @@ Which HTTP status code indicates that a requested resource was not found on the 
             if (!filePath) return;
 
             try {
-                showToast(`⏳ ${filePath} 불러오는 중...`);
-                const data = await ghPrivateApi(`contents/${filePath}?ref=${cfg.branch}&t=${Date.now()}`);
+                const fileName = filePath.split('/').pop();
+                showToast(`⏳ ${fileName} 불러오는 중...`);
+                const data = await ghPrivateApi(`contents/${filePath}?ref=${GITHUB_BRANCH}&t=${Date.now()}`);
                 const mdText = b64ToUtf8(data.content);
                 localStorage.setItem(PRIV_LAST_FILE_KEY, filePath);
-                const fileName = filePath.split('/').pop();
                 currentSubjectName = fileName;
                 parseMarkdownAndStart(mdText, fileName);
             } catch (err) {
                 showToast(`❌ 불러오기 실패: ${err.message}`, 4000);
             }
+        }
+
+        // To_gemini/history.md 마크다운 표 파싱 -> 배열 변환
+        function parseHistoryMarkdownTable(mdText) {
+            const records = [];
+            const lines = mdText.split('\n');
+            for (const line of lines) {
+                const trimmed = line.trim();
+                if (!trimmed.startsWith('|')) continue;
+                const cells = trimmed.split('|').map(c => c.trim()).filter((_, idx, arr) => idx > 0 && idx < arr.length - 1);
+                if (cells.length < 6) continue;
+                if (cells[0] === '풀이 일시' || /^:?-+:?$/.test(cells[0])) continue;
+
+                records.push({
+                    date: cells[0],
+                    subject: cells[1],
+                    mode: cells[2],
+                    score: cells[3],
+                    percentage: cells[4],
+                    incorrects: cells[5]
+                });
+            }
+            return records;
+        }
+
+        // 배열 -> To_gemini/history.md 마크다운 표 생성
+        function buildHistoryMarkdownTable(records) {
+            const header = [
+                '# 📊 학습 기록 (Study History)',
+                '',
+                '| 풀이 일시 | 과목명 | 풀이 모드 | 맞춘 개수/전체 | 정답률 | 틀린 문제 번호 |',
+                '|:---:|:---|:---|:---:|:---:|:---|'
+            ];
+            const rows = records.map(r =>
+                `| ${r.date} | ${r.subject} | ${r.mode} | ${r.score} | ${r.percentage} | ${r.incorrects} |`
+            );
+            return [...header, ...rows, ''].join('\n');
         }
 
         async function pushHistoryToPrivateGit(silent = false) {
@@ -1158,41 +1302,38 @@ Which HTTP status code indicates that a requested resource was not found on the 
             try {
                 const localList = getLocalHistory();
                 let sha = null;
-                let mergedList = localList;
+                let remoteRecords = [];
 
                 try {
-                    const existing = await ghPrivateApi(`contents/quiz-history.json?ref=${cfg.branch}&t=${Date.now()}`);
+                    const existing = await ghPrivateApi(`contents/${HISTORY_MD_PATH}?ref=${GITHUB_BRANCH}&t=${Date.now()}`);
                     sha = existing.sha;
-                    const remoteData = JSON.parse(b64ToUtf8(existing.content));
-                    if (Array.isArray(remoteData.records)) {
-                        const map = new Map();
-                        [...remoteData.records, ...localList].forEach(r => {
-                            const key = `${r.date}|${r.subject}|${r.mode}|${r.score}`;
-                            map.set(key, r);
-                        });
-                        mergedList = Array.from(map.values());
-                        localStorage.setItem(STORAGE_KEY, JSON.stringify(mergedList));
-                    }
+                    const remoteMd = b64ToUtf8(existing.content);
+                    remoteRecords = parseHistoryMarkdownTable(remoteMd);
                 } catch (e) {}
 
-                const payload = {
-                    updatedAt: new Date().toISOString(),
-                    records: mergedList
-                };
+                const map = new Map();
+                [...remoteRecords, ...localList].forEach(r => {
+                    const key = `${r.date}|${r.subject}|${r.mode}|${r.score}`;
+                    map.set(key, r);
+                });
+                const mergedList = Array.from(map.values());
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(mergedList));
+
+                const newMdContent = buildHistoryMarkdownTable(mergedList);
                 const body = {
-                    message: `sync: quiz history (${getFormattedNow()})`,
-                    content: utf8ToB64(JSON.stringify(payload, null, 2)),
-                    branch: cfg.branch
+                    message: `docs: update study history (${getFormattedNow()})`,
+                    content: utf8ToB64(newMdContent),
+                    branch: GITHUB_BRANCH
                 };
                 if (sha) body.sha = sha;
 
-                await ghPrivateApi('contents/quiz-history.json', {
+                await ghPrivateApi(`contents/${HISTORY_MD_PATH}`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(body)
                 });
 
-                if (!silent) showToast('✅ Private 저장소에 학습 이력이 저장되었습니다!');
+                if (!silent) showToast('✅ To_gemini/history.md에 학습 이력이 저장되었습니다!');
             } catch (err) {
                 if (!silent) showToast(`❌ Git 이력 저장 실패: ${err.message}`, 4000);
             }
@@ -1205,23 +1346,23 @@ Which HTTP status code indicates that a requested resource was not found on the 
                 return;
             }
             try {
-                showToast('⏳ Private 저장소에서 이력 불러오는 중...');
-                const data = await ghPrivateApi(`contents/quiz-history.json?ref=${cfg.branch}&t=${Date.now()}`);
-                const parsed = JSON.parse(b64ToUtf8(data.content));
-                if (parsed && Array.isArray(parsed.records)) {
-                    const localList = getLocalHistory();
-                    const map = new Map();
-                    [...parsed.records, ...localList].forEach(r => {
-                        const key = `${r.date}|${r.subject}|${r.mode}|${r.score}`;
-                        map.set(key, r);
-                    });
-                    const merged = Array.from(map.values());
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
-                    if (document.getElementById('screen-history').classList.contains('active')) {
-                        renderHistoryRecords();
-                    }
-                    showToast(`✅ 총 ${merged.length}건의 학습 이력을 동기화했습니다!`);
+                showToast('⏳ To_gemini/history.md에서 이력 불러오는 중...');
+                const data = await ghPrivateApi(`contents/${HISTORY_MD_PATH}?ref=${GITHUB_BRANCH}&t=${Date.now()}`);
+                const remoteRecords = parseHistoryMarkdownTable(b64ToUtf8(data.content));
+                const localList = getLocalHistory();
+
+                const map = new Map();
+                [...remoteRecords, ...localList].forEach(r => {
+                    const key = `${r.date}|${r.subject}|${r.mode}|${r.score}`;
+                    map.set(key, r);
+                });
+                const merged = Array.from(map.values());
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+
+                if (document.getElementById('screen-history').classList.contains('active')) {
+                    renderHistoryRecords();
                 }
+                showToast(`✅ 총 ${merged.length}건의 학습 이력을 동기화했습니다!`);
             } catch (err) {
                 showToast(`❌ 이력 불러오기 실패: ${err.message}`, 4000);
             }
@@ -1278,8 +1419,11 @@ Which HTTP status code indicates that a requested resource was not found on the 
             }
         }
 
-        function openHistoryScreen() {
+        async function openHistoryScreen() {
             switchScreen('screen-history');
+            if (getPrivateCfg().token) {
+                await pullHistoryFromPrivateGit();
+            }
             renderHistoryRecords();
         }
 
@@ -1295,10 +1439,10 @@ Which HTTP status code indicates that a requested resource was not found on the 
             let html = `<table class="history-table">
                 <thead>
                     <tr>
-                        <th>일시</th>
-                        <th>과목</th>
-                        <th>모드</th>
-                        <th>점수</th>
+                        <th>풀이 일시</th>
+                        <th>과목명</th>
+                        <th>풀이 모드</th>
+                        <th>맞춘 개수/전체</th>
                         <th>정답률</th>
                         <th>틀린 문제 번호</th>
                     </tr>
@@ -1321,7 +1465,7 @@ Which HTTP status code indicates that a requested resource was not found on the 
         }
 
         function clearLocalHistory() {
-            if (!confirm('현재 브라우저에 저장된 학습 기록을 모두 삭제할까요?')) return;
+            if (!confirm('현재 브라우저의 로컬 학습 기록 캐시를 삭제할까요? (GitHub의 history.md는 유지됩니다)')) return;
             localStorage.removeItem(STORAGE_KEY);
             renderHistoryRecords();
             showToast("로컬 학습 기록이 초기화되었습니다.");
@@ -1574,6 +1718,7 @@ Which HTTP status code indicates that a requested resource was not found on the 
             fullBox.className = `full-translation-box ${fullTranslationBoxActive ? 'show' : ''}`;
 
             updateControlButtons();
+            syncStudyToolsUI();
 
             const isMultiple = q.correctAnswers.length > 1;
             const choicesContainer = document.getElementById('choices-container');
@@ -1843,7 +1988,7 @@ Which HTTP status code indicates that a requested resource was not found on the 
             });
 
             const msg = getPrivateCfg().token
-                ? `💾 ${answeredTotal}문항 학습 기록이 브라우저 및 Private Git에 저장되었습니다!`
+                ? `💾 ${answeredTotal}문항 학습 기록이 브라우저 및 history.md에 저장되었습니다!`
                 : `💾 ${answeredTotal}문항 학습 기록이 브라우저에 저장되었습니다!`;
             showToast(msg);
         }
@@ -1890,7 +2035,7 @@ Which HTTP status code indicates that a requested resource was not found on the 
                 incorrects: incorrectQuestionsList.map(q => q.number).join(', ') || "없음"
             });
             const msg = getPrivateCfg().token
-                ? "학습 기록이 브라우저 및 Private Git에 자동 동기화되었습니다."
+                ? "학습 기록이 브라우저 및 history.md에 자동 동기화되었습니다."
                 : "학습 기록이 브라우저에 자동 저장되었습니다.";
             showToast(msg);
         }

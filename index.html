@@ -10,6 +10,7 @@
             --primary-hover: #014486;
             --success: #2e844a;
             --error: #ea001c;
+            --warning: #d97706;
             --bg: #f3f3f3;
             --card-bg: #ffffff;
             --surface-sub: #f8f9fa;
@@ -34,6 +35,7 @@
             --primary-hover: #0284c7;
             --success: #4ade80;
             --error: #f87171;
+            --warning: #fbbf24;
             --bg: #0f172a;
             --card-bg: #1e293b;
             --surface-sub: #273549;
@@ -169,10 +171,58 @@
             margin-top: 10px;
         }
 
+        /* 취약 오답 & 북마크 집중 학습 배너 */
+        .focus-modes-box {
+            margin-top: 14px;
+            padding: 14px 16px;
+            background: var(--surface-sub);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .focus-modes-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .btn-focus-wrong {
+            background-color: rgba(234, 0, 28, 0.12);
+            color: var(--error) !important;
+            border: 1px solid var(--error);
+            padding: 7px 14px;
+            border-radius: var(--radius);
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-focus-wrong:hover {
+            background-color: rgba(234, 0, 28, 0.2);
+        }
+
+        .btn-focus-bookmark {
+            background-color: rgba(217, 119, 6, 0.14);
+            color: var(--warning) !important;
+            border: 1px solid var(--warning);
+            padding: 7px 14px;
+            border-radius: var(--radius);
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-focus-bookmark:hover {
+            background-color: rgba(217, 119, 6, 0.24);
+        }
+
         .file-upload-box {
             border: 2px dashed var(--primary);
             background: rgba(1, 118, 211, 0.04);
-            padding: 28px 20px;
+            padding: 26px 20px;
             text-align: center;
             border-radius: var(--radius);
             margin-top: 16px;
@@ -370,11 +420,12 @@
             background: rgba(148, 163, 184, 0.05);
         }
 
+        /* 퀴즈 상단 바 & 학습 스톱워치 */
         .quiz-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             font-size: 0.9rem;
             color: var(--text-secondary);
             border-bottom: 1px solid var(--border);
@@ -390,6 +441,33 @@
             flex-wrap: wrap;
         }
 
+        .timer-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--surface-sub);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .timer-pill.paused {
+            color: var(--warning);
+            border-color: var(--warning);
+        }
+
+        .timer-mini-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 0.92rem;
+            line-height: 1;
+            padding: 2px 4px;
+            color: var(--text);
+        }
+
         .study-tools-body {
             display: block;
             margin-bottom: 14px;
@@ -398,12 +476,41 @@
             display: none;
         }
 
+        .question-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
         .question-title {
             font-size: 1.18rem;
             font-weight: 700;
-            margin-bottom: 10px;
             color: var(--text);
             line-height: 1.55;
+            flex: 1;
+        }
+
+        .bookmark-star-btn {
+            background: var(--surface-sub);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-size: 1.15rem;
+            cursor: pointer;
+            line-height: 1;
+            color: var(--text-secondary);
+            transition: transform 0.12s;
+            flex-shrink: 0;
+        }
+        .bookmark-star-btn:hover {
+            transform: scale(1.08);
+        }
+        .bookmark-star-btn.bookmarked {
+            color: #f59e0b;
+            border-color: #f59e0b;
+            background: rgba(245, 158, 11, 0.14);
         }
 
         .inline-translation {
@@ -688,13 +795,24 @@
             border: 1px solid var(--error);
         }
 
+        .shortcut-hint {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            margin-top: 8px;
+            text-align: right;
+        }
+        @media (max-width: 640px) {
+            .shortcut-hint { display: none; }
+        }
+
         .quiz-footer {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-top: 20px;
+            margin-top: 16px;
             border-top: 1px solid var(--border);
             padding-top: 16px;
+            gap: 8px;
         }
 
         .result-summary {
@@ -781,12 +899,12 @@
                         <button type="button" class="btn btn-outline" style="padding: 7px 14px; font-size: 0.9rem;" onclick="openHistoryScreen()">📊 학습 기록 보기</button>
                     </div>
                 </div>
-                <p style="color: var(--text-secondary); margin-bottom: 12px;">로컬 `.md` 파일을 열거나, GitHub Private 저장소의 `FSC.md` 및 `To_gemini/history.md` 기록을 연동해 학습하세요.</p>
+                <p style="color: var(--text-secondary); margin-bottom: 12px;">로컬 `.md` 파일을 열거나, GitHub Private 저장소의 `FSC.md` 및 학습 기록을 연동해 학습하세요.</p>
 
                 <!-- Private 저장소 연동 패널 (토큰 1칸 간소화) -->
                 <div id="private-panel" class="private-panel">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:6px;">
-                        <strong style="color:var(--primary); font-size:0.96rem;">🔐 Private 문제집 & 학습 기록(history.md) 동기화</strong>
+                        <strong style="color:var(--primary); font-size:0.96rem;">🔐 Private 문제집 & 기록(history.md · 북마크) 동기화</strong>
                         <span id="private-status-badge" style="font-size:0.8rem; color:var(--text-secondary);">토큰 미설정</span>
                     </div>
 
@@ -806,10 +924,25 @@
                             <option value="To_gemini/FSC.md">FSC.md</option>
                         </select>
                         <div class="private-actions">
-                            <button type="button" class="btn btn-success" style="padding:8px 16px; font-size:0.9rem;" onclick="loadSelectedPrivateMd()">🚀 선택한 문제집 바로 풀기</button>
-                            <button type="button" class="btn btn-outline" style="padding:8px 12px; font-size:0.88rem;" onclick="pullHistoryFromPrivateGit()">📥 history.md 가져오기</button>
-                            <button type="button" class="btn btn-outline" style="padding:8px 12px; font-size:0.88rem;" onclick="pushHistoryToPrivateGit()">📤 history.md 저장</button>
+                            <button type="button" class="btn btn-success" style="padding:8px 16px; font-size:0.9rem;" onclick="loadSelectedPrivateMd('normal')">🚀 전체/지정 번호 풀기</button>
+                            <button type="button" class="btn-focus-wrong" onclick="loadSelectedPrivateMd('wrong')">🔥 누적 오답만 풀기</button>
+                            <button type="button" class="btn-focus-bookmark" onclick="loadSelectedPrivateMd('bookmark')">⭐ 북마크만 풀기</button>
                         </div>
+                        <div class="private-actions" style="margin-top:8px;">
+                            <button type="button" class="btn btn-outline" style="padding:6px 11px; font-size:0.82rem;" onclick="pullAllPrivateState()">📥 기록·북마크 가져오기</button>
+                            <button type="button" class="btn btn-outline" style="padding:6px 11px; font-size:0.82rem;" onclick="pushHistoryToPrivateGit()">📤 history.md 저장</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 누적 오답 / 북마크 요약 바 -->
+                <div class="focus-modes-box" id="home-focus-summary">
+                    <span style="font-size:0.86rem; color:var(--text-secondary);" id="focus-summary-text">
+                        누적 오답 및 북마크 현황 확인 중...
+                    </span>
+                    <div class="focus-modes-btns">
+                        <button type="button" class="btn-focus-wrong" onclick="loadSelectedPrivateMd('wrong')">🔥 누적 오답 집중 모드</button>
+                        <button type="button" class="btn-focus-bookmark" onclick="loadSelectedPrivateMd('bookmark')">⭐ 북마크 집중 모드</button>
                     </div>
                 </div>
 
@@ -865,14 +998,18 @@
 
         <!-- 2. QUIZ SCREEN -->
         <div id="screen-quiz" class="screen">
-            <div class="card">
+            <div class="card" id="quiz-swipe-card">
                 <div class="quiz-header">
                     <span id="quiz-progress">진행 1 / 20</span>
-                    <span id="quiz-subject-name">과목명</span>
+                    <div class="timer-pill" id="study-timer-pill" title="학습 시간 측정">
+                        <span id="study-timer-display">⏱️ 00:00</span>
+                        <button type="button" class="timer-mini-btn" id="btn-timer-pause" onclick="toggleStudyTimerPause()" title="일시정지/재개">⏸</button>
+                        <button type="button" class="timer-mini-btn" onclick="stopAndAskSaveStudyTimer()" title="정지 및 학습 시간 기록">⏹</button>
+                    </div>
                     <div class="quiz-header-actions">
                         <button id="btn-toggle-tools" class="btn btn-outline" style="padding: 4px 9px; font-size: 0.8rem;" onclick="toggleStudyTools()">🛠️ 도구 숨기기</button>
-                        <button class="btn btn-success" style="padding: 4px 10px; font-size: 0.8rem;" onclick="saveProgressLocally()">💾 중간 기록 저장</button>
-                        <button class="btn btn-outline" style="padding: 4px 8px; font-size: 0.8rem;" onclick="goHome()">처음으로</button>
+                        <button class="btn btn-success" style="padding: 4px 10px; font-size: 0.8rem;" onclick="saveProgressLocally()">💾 중간 저장</button>
+                        <button class="btn btn-outline" style="padding: 4px 8px; font-size: 0.8rem;" onclick="goHome()">홈</button>
                     </div>
                 </div>
 
@@ -903,7 +1040,10 @@
 
                 <div id="feedback-container"></div>
 
-                <div id="question-text" class="question-title"></div>
+                <div class="question-title-row">
+                    <div id="question-text" class="question-title"></div>
+                    <button type="button" id="btn-bookmark-star" class="bookmark-star-btn" onclick="toggleCurrentBookmark()" title="북마크 저장 (단축키: B)">☆</button>
+                </div>
                 <div id="inline-question-translation" class="inline-translation"></div>
 
                 <div id="choices-container" class="choices-container"></div>
@@ -937,8 +1077,15 @@
                 </div>
 
                 <div class="quiz-footer">
-                    <button id="btn-submit" class="btn" onclick="submitAnswer()">정답 제출</button>
-                    <button id="btn-next" class="btn btn-success" style="display:none;" onclick="nextQuestion()">다음 문제 ➡</button>
+                    <div style="display:flex; gap:8px;">
+                        <button type="button" class="btn btn-outline" style="padding: 9px 14px;" onclick="prevQuestion()">⬅ 이전</button>
+                        <button id="btn-submit" class="btn" onclick="submitAnswer()">정답 제출</button>
+                        <button id="btn-next" class="btn btn-success" style="display:none;" onclick="nextQuestion()">다음 문제 ➡</button>
+                    </div>
+                    <span id="quiz-subject-name" style="font-size:0.82rem; color:var(--text-secondary);">과목명</span>
+                </div>
+                <div class="shortcut-hint">
+                    ⌨️ 단축키: <strong>1~5 / A~E</strong> 선택 · <strong>Enter</strong> 제출/다음 · <strong>T</strong> 인라인 번역 · <strong>B</strong> 북마크 · <strong>←/→</strong> 이동
                 </div>
             </div>
         </div>
@@ -977,6 +1124,7 @@
 
     <script>
         const STORAGE_KEY = 'quiz_note_public_history_v1';
+        const BOOKMARKS_KEY = 'quiz_note_bookmarks_v1';
         const PRIV_CFG_KEY = 'quiz_note_private_git_cfg_v1';
         const PRIV_LAST_FILE_KEY = 'quiz_note_private_last_file_v1';
         const THEME_KEY = 'quiz_note_theme_v1';
@@ -986,6 +1134,7 @@
         const GITHUB_REPO = 'Quiz-note';
         const GITHUB_BRANCH = 'main';
         const HISTORY_MD_PATH = 'To_gemini/history.md';
+        const BOOKMARKS_JSON_PATH = 'To_gemini/bookmarks.json';
 
         const FORMAT_GENERATION_PROMPT = `첨부한 시험 문제(PDF/텍스트/이미지)를 아래 마크다운(.md) 표준 규격에 맞춰 한 문제도 빠짐없이 변환해줘.
 코드 블록(\`\`\`markdown ... \`\`\`) 안에 전체 내용을 담아서 바로 .md 파일로 저장할 수 있게 출력해줘.
@@ -1032,13 +1181,19 @@ Which HTTP status code indicates that a requested resource was not found on the 
         let scoreCorrect = 0;
         let scoreIncorrect = 0;
         let incorrectQuestionsList = [];
-        let currentSubjectName = "";
+        let currentSubjectName = "FSC.md";
+        let currentStudyModeLabel = "";
         let isRetryMode = false;
         let isAnswerSubmitted = false;
         let inlineTranslationActive = false;
         let fullTranslationBoxActive = false;
         let typingModeActive = false;
         let studyToolsCollapsed = localStorage.getItem(TOOLS_COLLAPSED_KEY) === '1';
+
+        /* 학습 스톱워치 상태 */
+        let studyElapsedSeconds = 0;
+        let studyTimerInterval = null;
+        let studyTimerPaused = false;
 
         let typingQuestionPart = "";
         let typingAnswerPart = "";
@@ -1055,9 +1210,11 @@ Which HTTP status code indicates that a requested resource was not found on the 
             const previewEl = document.getElementById('prompt-preview-area');
             if (previewEl) previewEl.textContent = FORMAT_GENERATION_PROMPT;
             initPrivateSyncUI();
+            updateFocusSummaryBadge();
+            setupSwipeGestures();
         });
 
-        /* ================= 다크모드 전환 ================= */
+        /* ================= 1. 다크모드 전환 ================= */
         function initTheme() {
             const savedTheme = localStorage.getItem(THEME_KEY);
             const isDark = savedTheme === 'dark';
@@ -1074,12 +1231,10 @@ Which HTTP status code indicates that a requested resource was not found on the 
 
         function updateThemeButton(isDark) {
             const btn = document.getElementById('btn-theme-toggle');
-            if (btn) {
-                btn.textContent = isDark ? '☀️ 라이트모드' : '🌙 다크모드';
-            }
+            if (btn) btn.textContent = isDark ? '☀️ 라이트모드' : '🌙 다크모드';
         }
 
-        /* ================= 학습 도구(TTS·번역·타이핑) 접기/펼치기 ================= */
+        /* ================= 2. 학습 도구 접기/펼치기 ================= */
         function syncStudyToolsUI() {
             const body = document.getElementById('study-tools-body');
             const btn = document.getElementById('btn-toggle-tools');
@@ -1093,6 +1248,224 @@ Which HTTP status code indicates that a requested resource was not found on the 
             studyToolsCollapsed = !studyToolsCollapsed;
             localStorage.setItem(TOOLS_COLLAPSED_KEY, studyToolsCollapsed ? '1' : '0');
             syncStudyToolsUI();
+        }
+
+        /* ================= 3. 실시간 학습 시간 스톱워치 ================= */
+        function formatDurationClock(sec) {
+            const h = Math.floor(sec / 3600);
+            const m = Math.floor((sec % 3600) / 60);
+            const s = sec % 60;
+            const pad = n => String(n).padStart(2, '0');
+            return h > 0 ? `${pad(h)}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+        }
+
+        function formatDurationKorean(sec) {
+            if (sec < 60) return `${sec}초`;
+            const h = Math.floor(sec / 3600);
+            const m = Math.floor((sec % 3600) / 60);
+            const s = sec % 60;
+            if (h > 0) return `${h}시간 ${m}분 ${s}초`;
+            return s > 0 ? `${m}분 ${s}초` : `${m}분`;
+        }
+
+        function startStudyTimer(reset = true) {
+            if (reset) studyElapsedSeconds = 0;
+            studyTimerPaused = false;
+            updateTimerUI();
+            if (studyTimerInterval) clearInterval(studyTimerInterval);
+            studyTimerInterval = setInterval(() => {
+                if (!studyTimerPaused && document.getElementById('screen-quiz').classList.contains('active')) {
+                    studyElapsedSeconds++;
+                    updateTimerUI();
+                }
+            }, 1000);
+        }
+
+        function pauseStudyTimerOnly() {
+            studyTimerPaused = true;
+            updateTimerUI();
+        }
+
+        function toggleStudyTimerPause() {
+            studyTimerPaused = !studyTimerPaused;
+            updateTimerUI();
+            showToast(studyTimerPaused ? '⏸ 학습 타이머가 일시정지되었습니다.' : '▶️ 학습 타이머를 재개합니다.');
+        }
+
+        function updateTimerUI() {
+            const disp = document.getElementById('study-timer-display');
+            const btn = document.getElementById('btn-timer-pause');
+            const pill = document.getElementById('study-timer-pill');
+            if (!disp || !btn || !pill) return;
+            disp.textContent = `⏱️ ${formatDurationClock(studyElapsedSeconds)}`;
+            btn.textContent = studyTimerPaused ? '▶️' : '⏸';
+            pill.classList.toggle('paused', studyTimerPaused);
+        }
+
+        function stopAndAskSaveStudyTimer() {
+            pauseStudyTimerOnly();
+            const durationStr = formatDurationKorean(studyElapsedSeconds);
+            if (studyElapsedSeconds < 5) {
+                showToast('학습 시간이 5초 미만입니다.');
+                return;
+            }
+            const ok = confirm(`현재까지 학습 시간 [${durationStr}]을 학습 기록(history.md)에 저장하시겠습니까?`);
+            if (!ok) return;
+
+            const answeredTotal = scoreCorrect + scoreIncorrect;
+            const pctStr = answeredTotal > 0 ? `${Math.round((scoreCorrect / answeredTotal) * 100)}%` : '-';
+            const scoreStr = answeredTotal > 0 ? `${scoreCorrect}/${answeredTotal}` : '-';
+            const firstNo = currentQuestions[0] ? currentQuestions[0].number : 1;
+            const lastViewedNo = currentQuestions[currentIndex] ? currentQuestions[currentIndex].number : firstNo;
+
+            appendLocalHistory({
+                date: getFormattedNow(),
+                subject: currentSubjectName,
+                mode: `학습 시간 기록 (NO.${firstNo}~${lastViewedNo} · ⏱️${durationStr})`,
+                score: scoreStr,
+                percentage: pctStr,
+                incorrects: incorrectQuestionsList.map(q => q.number).join(', ') || "없음"
+            });
+
+            studyElapsedSeconds = 0;
+            updateTimerUI();
+            showToast(`✅ 학습 시간 [${durationStr}]이 기록되었습니다!`);
+        }
+
+        /* ================= 4. 북마크(⭐) 관리 & Git 동기화 ================= */
+        function getBookmarksMap() {
+            try {
+                return JSON.parse(localStorage.getItem(BOOKMARKS_KEY) || '{}');
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function getSubjectBookmarks(subject = currentSubjectName) {
+            const map = getBookmarksMap();
+            return Array.isArray(map[subject]) ? map[subject] : [];
+        }
+
+        function updateBookmarkStarUI() {
+            const btn = document.getElementById('btn-bookmark-star');
+            const q = currentQuestions[currentIndex];
+            if (!btn || !q) return;
+            const list = getSubjectBookmarks(currentSubjectName);
+            const isMarked = list.includes(q.number);
+            btn.classList.toggle('bookmarked', isMarked);
+            btn.textContent = isMarked ? '⭐' : '☆';
+        }
+
+        async function toggleCurrentBookmark() {
+            const q = currentQuestions[currentIndex];
+            if (!q) return;
+            const map = getBookmarksMap();
+            const list = Array.isArray(map[currentSubjectName]) ? [...map[currentSubjectName]] : [];
+            const idx = list.indexOf(q.number);
+            let added = false;
+            if (idx === -1) {
+                list.push(q.number);
+                list.sort((a, b) => a - b);
+                added = true;
+            } else {
+                list.splice(idx, 1);
+            }
+            map[currentSubjectName] = list;
+            localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(map));
+            updateBookmarkStarUI();
+            updateFocusSummaryBadge();
+            showToast(added ? `⭐ NO.${q.number} 북마크에 추가됨` : `☆ NO.${q.number} 북마크 해제됨`);
+
+            if (getPrivateCfg().token) {
+                pushBookmarksToPrivateGit(true);
+            }
+        }
+
+        async function pushBookmarksToPrivateGit(silent = false) {
+            const cfg = getPrivateCfg();
+            if (!cfg.token) return;
+            try {
+                const localMap = getBookmarksMap();
+                let sha = null;
+                let mergedMap = { ...localMap };
+
+                try {
+                    const existing = await ghPrivateApi(`contents/${BOOKMARKS_JSON_PATH}?ref=${GITHUB_BRANCH}&t=${Date.now()}`);
+                    sha = existing.sha;
+                    const remoteData = JSON.parse(b64ToUtf8(existing.content));
+                    if (remoteData && remoteData.bookmarks) {
+                        Object.entries(remoteData.bookmarks).forEach(([subj, nums]) => {
+                            if (!mergedMap[subj]) mergedMap[subj] = nums;
+                        });
+                    }
+                } catch (e) {}
+
+                localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(mergedMap));
+                const body = {
+                    message: `chore: sync bookmarks (${getFormattedNow()})`,
+                    content: utf8ToB64(JSON.stringify({ updatedAt: new Date().toISOString(), bookmarks: mergedMap }, null, 2)),
+                    branch: GITHUB_BRANCH
+                };
+                if (sha) body.sha = sha;
+
+                await ghPrivateApi(`contents/${BOOKMARKS_JSON_PATH}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+                if (!silent) showToast('✅ 북마크가 Private 저장소에 동기화되었습니다.');
+            } catch (e) {}
+        }
+
+        async function pullBookmarksFromPrivateGit() {
+            const cfg = getPrivateCfg();
+            if (!cfg.token) return;
+            try {
+                const data = await ghPrivateApi(`contents/${BOOKMARKS_JSON_PATH}?ref=${GITHUB_BRANCH}&t=${Date.now()}`);
+                const parsed = JSON.parse(b64ToUtf8(data.content));
+                if (parsed && parsed.bookmarks) {
+                    const localMap = getBookmarksMap();
+                    const merged = { ...parsed.bookmarks };
+                    Object.entries(localMap).forEach(([subj, nums]) => {
+                        const set = new Set([...(merged[subj] || []), ...nums]);
+                        merged[subj] = Array.from(set).sort((a, b) => a - b);
+                    });
+                    localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(merged));
+                    updateFocusSummaryBadge();
+                }
+            } catch (e) {}
+        }
+
+        /* ================= 5. 역대 누적 오답 추출 & 요약 ================= */
+        function getAccumulatedWrongStats(subjectFilter = null) {
+            const records = getLocalHistory();
+            const countMap = new Map(); // questionNumber -> wrongCount
+
+            records.forEach(r => {
+                if (subjectFilter && r.subject !== subjectFilter) return;
+                if (!r.incorrects || r.incorrects === '없음' || r.incorrects === '-') return;
+                const nums = String(r.incorrects).split(',').map(s => parseInt(s.trim(), 10)).filter(n => !isNaN(n));
+                nums.forEach(n => {
+                    countMap.set(n, (countMap.get(n) || 0) + 1);
+                });
+            });
+
+            // 많이 틀린 횟수 내림차순 -> 번호 오름차순 정렬
+            const sortedNumbers = Array.from(countMap.entries())
+                .sort((a, b) => (b[1] - a[1]) || (a[0] - b[0]))
+                .map(entry => entry[0]);
+
+            return { countMap, sortedNumbers };
+        }
+
+        function updateFocusSummaryBadge() {
+            const el = document.getElementById('focus-summary-text');
+            if (!el) return;
+            const sel = document.getElementById('priv-md-select');
+            const targetSubj = sel && sel.value ? sel.value.split('/').pop() : 'FSC.md';
+            const wrongStats = getAccumulatedWrongStats(targetSubj);
+            const bmList = getSubjectBookmarks(targetSubj);
+            el.innerHTML = `<strong>${targetSubj}</strong> 기준: 누적 오답 <strong>${wrongStats.sortedNumbers.length}문항</strong> · 북마크 <strong>${bmList.length}문항</strong>`;
         }
 
         /* ================= Private GitHub 저장소 & history.md 연동 로직 ================= */
@@ -1151,12 +1524,13 @@ Which HTTP status code indicates that a requested resource was not found on the 
             }
         }
 
-        function initPrivateSyncUI() {
+        async function initPrivateSyncUI() {
             const cfg = getPrivateCfg();
             document.getElementById('priv-token').value = cfg.token;
             updatePrivateBadge();
             if (cfg.token) {
-                scanPrivateMdFiles();
+                await scanPrivateMdFiles();
+                await pullAllPrivateState(true);
             }
         }
 
@@ -1191,6 +1565,7 @@ Which HTTP status code indicates that a requested resource was not found on the 
                 return;
             }
             await scanPrivateMdFiles();
+            await pullAllPrivateState(false);
         }
 
         function clearPrivateConfig() {
@@ -1232,13 +1607,21 @@ Which HTTP status code indicates that a requested resource was not found on the 
                 sel.innerHTML = `<option value="To_gemini/FSC.md">FSC.md</option>`;
                 updatePrivateBadge('연동됨');
             }
+            updateFocusSummaryBadge();
         }
 
-        async function loadSelectedPrivateMd() {
+        async function pullAllPrivateState(silent = false) {
+            await pullHistoryFromPrivateGit(silent);
+            await pullBookmarksFromPrivateGit();
+            updateFocusSummaryBadge();
+        }
+
+        async function loadSelectedPrivateMd(filterMode = 'normal') {
             const cfg = getPrivateCfg();
             const filePath = document.getElementById('priv-md-select').value;
             if (!cfg.token) {
-                showToast('먼저 GitHub 토큰을 저장해 주세요.');
+                showToast('먼저 🔐 Private 연동에서 GitHub 토큰을 저장해 주세요.');
+                document.getElementById('private-panel').classList.add('show');
                 return;
             }
             if (!filePath) return;
@@ -1250,7 +1633,7 @@ Which HTTP status code indicates that a requested resource was not found on the 
                 const mdText = b64ToUtf8(data.content);
                 localStorage.setItem(PRIV_LAST_FILE_KEY, filePath);
                 currentSubjectName = fileName;
-                parseMarkdownAndStart(mdText, fileName);
+                parseMarkdownAndStart(mdText, fileName, filterMode);
             } catch (err) {
                 showToast(`❌ 불러오기 실패: ${err.message}`, 4000);
             }
@@ -1333,20 +1716,21 @@ Which HTTP status code indicates that a requested resource was not found on the 
                     body: JSON.stringify(body)
                 });
 
+                updateFocusSummaryBadge();
                 if (!silent) showToast('✅ To_gemini/history.md에 학습 이력이 저장되었습니다!');
             } catch (err) {
                 if (!silent) showToast(`❌ Git 이력 저장 실패: ${err.message}`, 4000);
             }
         }
 
-        async function pullHistoryFromPrivateGit() {
+        async function pullHistoryFromPrivateGit(silent = false) {
             const cfg = getPrivateCfg();
             if (!cfg.token) {
-                showToast('먼저 Private 토큰을 설정해 주세요.');
+                if (!silent) showToast('먼저 Private 토큰을 설정해 주세요.');
                 return;
             }
             try {
-                showToast('⏳ To_gemini/history.md에서 이력 불러오는 중...');
+                if (!silent) showToast('⏳ To_gemini/history.md에서 이력 불러오는 중...');
                 const data = await ghPrivateApi(`contents/${HISTORY_MD_PATH}?ref=${GITHUB_BRANCH}&t=${Date.now()}`);
                 const remoteRecords = parseHistoryMarkdownTable(b64ToUtf8(data.content));
                 const localList = getLocalHistory();
@@ -1362,10 +1746,73 @@ Which HTTP status code indicates that a requested resource was not found on the 
                 if (document.getElementById('screen-history').classList.contains('active')) {
                     renderHistoryRecords();
                 }
-                showToast(`✅ 총 ${merged.length}건의 학습 이력을 동기화했습니다!`);
+                updateFocusSummaryBadge();
+                if (!silent) showToast(`✅ 총 ${merged.length}건의 학습 이력을 동기화했습니다!`);
             } catch (err) {
-                showToast(`❌ 이력 불러오기 실패: ${err.message}`, 4000);
+                if (!silent) showToast(`❌ 이력 불러오기 실패: ${err.message}`, 4000);
             }
+        }
+
+        /* ================= 6. 키보드 단축키 & 모바일 스와이프 제스처 ================= */
+        document.addEventListener('keydown', (e) => {
+            if (!document.getElementById('screen-quiz').classList.contains('active')) return;
+            const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+            if (tag === 'INPUT' && e.target.type !== 'radio' && e.target.type !== 'checkbox') return;
+            if (tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+            const key = e.key.toUpperCase();
+            // 1~5 또는 A~E 보기 선택
+            const numMap = { '1': 'A', '2': 'B', '3': 'C', '4': 'D', '5': 'E' };
+            const choiceId = numMap[key] || (['A', 'B', 'C', 'D', 'E'].includes(key) ? key : null);
+
+            if (choiceId && !isAnswerSubmitted) {
+                const inp = document.querySelector(`input[name="quiz-choice"][value="${choiceId}"]`);
+                if (inp) {
+                    if (inp.type === 'checkbox') inp.checked = !inp.checked;
+                    else inp.checked = true;
+                }
+                return;
+            }
+
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                if (!isAnswerSubmitted) submitAnswer();
+                else nextQuestion();
+            } else if (key === 'T') {
+                e.preventDefault();
+                toggleInlineTranslation();
+            } else if (key === 'B') {
+                e.preventDefault();
+                toggleCurrentBookmark();
+            } else if (e.key === 'ArrowRight') {
+                nextQuestion();
+            } else if (e.key === 'ArrowLeft') {
+                prevQuestion();
+            }
+        });
+
+        function setupSwipeGestures() {
+            const card = document.getElementById('quiz-swipe-card');
+            if (!card) return;
+            let touchStartX = 0;
+            let touchStartY = 0;
+
+            card.addEventListener('touchstart', (e) => {
+                if (e.touches.length !== 1) return;
+                touchStartX = e.touches[0].clientX;
+                touchStartY = e.touches[0].clientY;
+            }, { passive: true });
+
+            card.addEventListener('touchend', (e) => {
+                if (e.changedTouches.length !== 1) return;
+                const dx = e.changedTouches[0].clientX - touchStartX;
+                const dy = e.changedTouches[0].clientY - touchStartY;
+                // 수평 스와이프가 수직 스크롤보다 확실히 클 때만 동작
+                if (Math.abs(dx) > 75 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+                    if (dx < 0) nextQuestion();
+                    else prevQuestion();
+                }
+            }, { passive: true });
         }
 
         /* ================= 기존 퀴즈 앱 로직 ================= */
@@ -1414,6 +1861,7 @@ Which HTTP status code indicates that a requested resource was not found on the 
             const list = getLocalHistory();
             list.push(record);
             localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+            updateFocusSummaryBadge();
             if (getPrivateCfg().token) {
                 pushHistoryToPrivateGit(true);
             }
@@ -1422,7 +1870,7 @@ Which HTTP status code indicates that a requested resource was not found on the 
         async function openHistoryScreen() {
             switchScreen('screen-history');
             if (getPrivateCfg().token) {
-                await pullHistoryFromPrivateGit();
+                await pullHistoryFromPrivateGit(false);
             }
             renderHistoryRecords();
         }
@@ -1468,6 +1916,7 @@ Which HTTP status code indicates that a requested resource was not found on the 
             if (!confirm('현재 브라우저의 로컬 학습 기록 캐시를 삭제할까요? (GitHub의 history.md는 유지됩니다)')) return;
             localStorage.removeItem(STORAGE_KEY);
             renderHistoryRecords();
+            updateFocusSummaryBadge();
             showToast("로컬 학습 기록이 초기화되었습니다.");
         }
 
@@ -1484,7 +1933,7 @@ Which HTTP status code indicates that a requested resource was not found on the 
             currentSubjectName = file.name;
             const reader = new FileReader();
             reader.onload = function(e) {
-                parseMarkdownAndStart(e.target.result, file.name);
+                parseMarkdownAndStart(e.target.result, file.name, 'normal');
             };
             reader.readAsText(file);
             event.target.value = '';
@@ -1499,7 +1948,7 @@ Which HTTP status code indicates that a requested resource was not found on the 
                 .trim();
         }
 
-        function parseMarkdownAndStart(markdown, subjectName) {
+        function parseMarkdownAndStart(markdown, subjectName, filterMode = 'normal') {
             const questions = [];
             const parts = markdown.split(/##\s*📝\s*NO\./g);
 
@@ -1604,20 +2053,48 @@ Which HTTP status code indicates that a requested resource was not found on the 
                 return;
             }
 
-            const isShuffle = document.getElementById('chk-shuffle').checked;
-            if (isShuffle) {
-                currentQuestions = questions;
-                shuffleArray(currentQuestions);
+            // 필터 모드 분기: 누적 오답 집중 / 북마크 집중 / 일반
+            if (filterMode === 'wrong') {
+                const wrongStats = getAccumulatedWrongStats(subjectName);
+                if (wrongStats.sortedNumbers.length === 0) {
+                    showToast(`${subjectName}에 누적된 오답 기록이 없습니다!`);
+                    return;
+                }
+                const qMap = new Map(questions.map(q => [q.number, q]));
+                const orderedWrong = wrongStats.sortedNumbers.map(num => qMap.get(num)).filter(Boolean);
+                currentQuestions = orderedWrong;
+                currentStudyModeLabel = `누적 오답 집중 (${orderedWrong.length}문항)`;
+                showToast(`🔥 역대 누적 오답 ${orderedWrong.length}문항을 취약 순위로 불러왔습니다!`);
+            } else if (filterMode === 'bookmark') {
+                const bmNums = getSubjectBookmarks(subjectName);
+                if (bmNums.length === 0) {
+                    showToast(`${subjectName}에 북마크(⭐)한 문제가 없습니다!`);
+                    return;
+                }
+                const bmSet = new Set(bmNums);
+                const filteredBm = questions.filter(q => bmSet.has(q.number));
+                currentQuestions = filteredBm;
+                currentStudyModeLabel = `북마크 집중 (${filteredBm.length}문항)`;
+                showToast(`⭐ 북마크한 ${filteredBm.length}문항을 불러왔습니다!`);
             } else {
-                const startNumVal = parseInt(document.getElementById('input-start-number').value, 10) || 1;
-                const filtered = questions.filter(q => q.number >= startNumVal);
-                if (filtered.length === 0) {
-                    showToast(`NO. ${startNumVal} 이상의 문제가 없어 1번부터 시작합니다.`);
+                const isShuffle = document.getElementById('chk-shuffle').checked;
+                if (isShuffle) {
                     currentQuestions = questions;
+                    shuffleArray(currentQuestions);
+                    currentStudyModeLabel = "랜덤 셔플 풀이";
                 } else {
-                    currentQuestions = filtered;
-                    if (startNumVal > 1) {
-                        showToast(`NO. ${filtered[0].number}번 문제부터 시작합니다. (총 ${filtered.length}문항)`);
+                    const startNumVal = parseInt(document.getElementById('input-start-number').value, 10) || 1;
+                    const filtered = questions.filter(q => q.number >= startNumVal);
+                    if (filtered.length === 0) {
+                        showToast(`NO. ${startNumVal} 이상의 문제가 없어 1번부터 시작합니다.`);
+                        currentQuestions = questions;
+                        currentStudyModeLabel = "전체 풀이";
+                    } else {
+                        currentQuestions = filtered;
+                        currentStudyModeLabel = startNumVal > 1 ? `NO.${filtered[0].number}~ 풀이` : "전체 풀이";
+                        if (startNumVal > 1) {
+                            showToast(`NO. ${filtered[0].number}번 문제부터 시작합니다. (총 ${filtered.length}문항)`);
+                        }
                     }
                 }
             }
@@ -1631,6 +2108,7 @@ Which HTTP status code indicates that a requested resource was not found on the 
             fullTranslationBoxActive = false;
 
             switchScreen('screen-quiz');
+            startStudyTimer(true);
             renderQuestion();
         }
 
@@ -1684,10 +2162,15 @@ Which HTTP status code indicates that a requested resource was not found on the 
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
             document.getElementById(screenId).classList.add('active');
             stopTTS();
+            if (screenId !== 'screen-quiz') {
+                pauseStudyTimerOnly();
+            }
         }
 
         function goHome() {
             stopTTS();
+            pauseStudyTimerOnly();
+            updateFocusSummaryBadge();
             switchScreen('screen-home');
         }
 
@@ -1701,9 +2184,11 @@ Which HTTP status code indicates that a requested resource was not found on the 
             const q = currentQuestions[currentIndex];
 
             document.getElementById('quiz-progress').textContent = `진행 ${currentIndex + 1} / ${currentQuestions.length} (NO.${q.number})`;
-            document.getElementById('quiz-subject-name').textContent = currentSubjectName;
+            document.getElementById('quiz-subject-name').textContent = `${currentSubjectName} · ${currentStudyModeLabel}`;
             
             document.getElementById('question-text').textContent = `Q${q.number}. ${q.question}`;
+            updateBookmarkStarUI();
+
             const inlineQEl = document.getElementById('inline-question-translation');
             inlineQEl.textContent = q.koQuestion;
             inlineQEl.className = `inline-translation ${inlineTranslationActive ? 'show' : ''}`;
@@ -1937,7 +2422,9 @@ Which HTTP status code indicates that a requested resource was not found on the 
                 feedbackContainer.innerHTML = `<div class="feedback-box correct">🎉 정답입니다! (${q.correctAnswers.join(', ')})</div>`;
             } else {
                 scoreIncorrect++;
-                incorrectQuestionsList.push(q);
+                if (!incorrectQuestionsList.some(item => item.number === q.number)) {
+                    incorrectQuestionsList.push(q);
+                }
                 feedbackContainer.innerHTML = `<div class="feedback-box incorrect">❌ 틀렸습니다. 정답은 <strong>${q.correctAnswers.join(', ')}</strong> 입니다.</div>`;
             }
 
@@ -1955,6 +2442,15 @@ Which HTTP status code indicates that a requested resource was not found on the 
             document.getElementById('btn-next').style.display = 'inline-flex';
 
             stopTTS();
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+            } else {
+                showToast("첫 번째 문제입니다.");
+            }
         }
 
         function nextQuestion() {
@@ -1977,11 +2473,14 @@ Which HTTP status code indicates that a requested resource was not found on the 
 
             const percentage = Math.round((scoreCorrect / answeredTotal) * 100);
             const firstNo = currentQuestions[0] ? currentQuestions[0].number : 1;
+            const timeSuffix = studyElapsedSeconds > 0 ? ` · ⏱️${formatDurationKorean(studyElapsedSeconds)}` : '';
 
             appendLocalHistory({
                 date: getFormattedNow(),
                 subject: currentSubjectName,
-                mode: isRetryMode ? `오답 중간 저장 (${answeredTotal}문항)` : `중간 저장 (NO.${firstNo}~ / ${answeredTotal}문항)`,
+                mode: isRetryMode
+                    ? `오답 중간 저장 (${answeredTotal}문항${timeSuffix})`
+                    : `중간 저장 (${currentStudyModeLabel} · ${answeredTotal}문항${timeSuffix})`,
                 score: `${scoreCorrect}/${answeredTotal}`,
                 percentage: `${percentage}%`,
                 incorrects: incorrectQuestionsList.map(q => q.number).join(', ') || "없음"
@@ -1995,12 +2494,13 @@ Which HTTP status code indicates that a requested resource was not found on the 
 
         function showResultScreen() {
             stopTTS();
+            const elapsedStr = studyElapsedSeconds > 0 ? ` · ⏱️${formatDurationKorean(studyElapsedSeconds)}` : '';
             switchScreen('screen-result');
 
             const total = currentQuestions.length;
             const percentage = total > 0 ? Math.round((scoreCorrect / total) * 100) : 0;
 
-            document.getElementById('result-subject-info').textContent = currentSubjectName + (isRetryMode ? " (오답 다시 풀기)" : "");
+            document.getElementById('result-subject-info').textContent = `${currentSubjectName} · ${currentStudyModeLabel}${elapsedStr}`;
             document.getElementById('score-percentage').textContent = `${percentage}%`;
             document.getElementById('score-fraction').textContent = `${scoreCorrect} / ${total}`;
             document.getElementById('correct-count').textContent = scoreCorrect;
@@ -2025,11 +2525,10 @@ Which HTTP status code indicates that a requested resource was not found on the 
                 reviewContainer.style.display = 'none';
             }
 
-            const firstNo = currentQuestions[0] ? currentQuestions[0].number : 1;
             appendLocalHistory({
                 date: getFormattedNow(),
                 subject: currentSubjectName,
-                mode: isRetryMode ? "오답 다시 풀기" : (firstNo > 1 ? `NO.${firstNo}~ 풀이` : "전체 풀이"),
+                mode: isRetryMode ? `오답 다시 풀기${elapsedStr}` : `${currentStudyModeLabel}${elapsedStr}`,
                 score: `${scoreCorrect}/${total}`,
                 percentage: `${percentage}%`,
                 incorrects: incorrectQuestionsList.map(q => q.number).join(', ') || "없음"
@@ -2048,7 +2547,9 @@ Which HTTP status code indicates that a requested resource was not found on the 
             scoreIncorrect = 0;
             incorrectQuestionsList = [];
             isRetryMode = true;
+            currentStudyModeLabel = "방금 틀린 오답 재도전";
             switchScreen('screen-quiz');
+            startStudyTimer(true);
             renderQuestion();
         }
 

@@ -901,7 +901,7 @@
                 </div>
                 <p style="color: var(--text-secondary); margin-bottom: 12px;">로컬 `.md` 파일을 열거나, GitHub Private 저장소의 `FSC.md` 및 학습 기록을 연동해 학습하세요.</p>
 
-                <!-- Private 저장소 연동 패널 (토큰 1칸 간소화) -->
+                <!-- Private 저장소 연동 패널 -->
                 <div id="private-panel" class="private-panel">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:6px;">
                         <strong style="color:var(--primary); font-size:0.96rem;">🔐 Private 문제집 & 기록(history.md · 북마크) 동기화</strong>
@@ -915,6 +915,7 @@
 
                     <div class="private-actions" style="margin-bottom:12px;">
                         <button type="button" class="btn" style="padding:7px 14px; font-size:0.88rem;" onclick="savePrivateConfigAndScan()">토큰 저장 & 문제집 조회</button>
+                        <button type="button" class="btn btn-outline" style="padding:7px 12px; font-size:0.88rem;" onclick="copyMagicSyncLink()">🔗 원클릭 연동 링크 복사</button>
                         <button type="button" class="btn btn-outline" style="padding:7px 12px; font-size:0.88rem;" onclick="clearPrivateConfig()">연동 해제</button>
                     </div>
 
@@ -1439,7 +1440,7 @@ Which HTTP status code indicates that a requested resource was not found on the 
         /* ================= 5. 역대 누적 오답 추출 & 요약 ================= */
         function getAccumulatedWrongStats(subjectFilter = null) {
             const records = getLocalHistory();
-            const countMap = new Map(); // questionNumber -> wrongCount
+            const countMap = new Map();
 
             records.forEach(r => {
                 if (subjectFilter && r.subject !== subjectFilter) return;
@@ -1450,7 +1451,6 @@ Which HTTP status code indicates that a requested resource was not found on the 
                 });
             });
 
-            // 많이 틀린 횟수 내림차순 -> 번호 오름차순 정렬
             const sortedNumbers = Array.from(countMap.entries())
                 .sort((a, b) => (b[1] - a[1]) || (a[0] - b[0]))
                 .map(entry => entry[0]);
@@ -1468,7 +1468,7 @@ Which HTTP status code indicates that a requested resource was not found on the 
             el.innerHTML = `<strong>${targetSubj}</strong> 기준: 누적 오답 <strong>${wrongStats.sortedNumbers.length}문항</strong> · 북마크 <strong>${bmList.length}문항</strong>`;
         }
 
-        /* ================= Private GitHub 저장소 & history.md 연동 로직 ================= */
+        /* ================= Private GitHub 저장소 & 원클릭 링크 연동 ================= */
         function getPrivateCfg() {
             try {
                 const parsed = JSON.parse(localStorage.getItem(PRIV_CFG_KEY) || '{}');
@@ -1525,12 +1525,43 @@ Which HTTP status code indicates that a requested resource was not found on the 
         }
 
         async function initPrivateSyncUI() {
+            // URL 해시(#token=github_pat_...) 감지 시 자동 저장 후 주소창에서 즉시 제거
+            const hash = window.location.hash || '';
+            const match = hash.match(/token=([^&]+)/);
+            if (match && match[1]) {
+                const tokenFromUrl = decodeURIComponent(match[1]).trim();
+                setPrivateCfg({ token: tokenFromUrl });
+                history.replaceState(null, '', window.location.pathname + window.location.search);
+                showToast('🔑 링크에서 토큰을 안전하게 불러와 자동 연동했습니다!');
+            }
+
             const cfg = getPrivateCfg();
             document.getElementById('priv-token').value = cfg.token;
             updatePrivateBadge();
             if (cfg.token) {
                 await scanPrivateMdFiles();
                 await pullAllPrivateState(true);
+            }
+        }
+
+        async function copyMagicSyncLink() {
+            const cfg = getPrivateCfg();
+            if (!cfg.token) {
+                showToast('먼저 토큰을 입력하고 저장해 주세요.');
+                return;
+            }
+            const magicUrl = `${window.location.origin}${window.location.pathname}#token=${encodeURIComponent(cfg.token)}`;
+            try {
+                await navigator.clipboard.writeText(magicUrl);
+                showToast('🔗 원클릭 연동 링크가 복사되었습니다! 삼성 메모나 카톡 나에게 보내기에 저장해 두세요.');
+            } catch (e) {
+                const ta = document.createElement('textarea');
+                ta.value = magicUrl;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast('🔗 원클릭 연동 링크가 복사되었습니다!');
             }
         }
 
@@ -1639,7 +1670,6 @@ Which HTTP status code indicates that a requested resource was not found on the 
             }
         }
 
-        // To_gemini/history.md 마크다운 표 파싱 -> 배열 변환
         function parseHistoryMarkdownTable(mdText) {
             const records = [];
             const lines = mdText.split('\n');
@@ -1662,7 +1692,6 @@ Which HTTP status code indicates that a requested resource was not found on the 
             return records;
         }
 
-        // 배열 -> To_gemini/history.md 마크다운 표 생성
         function buildHistoryMarkdownTable(records) {
             const header = [
                 '# 📊 학습 기록 (Study History)',
@@ -1761,7 +1790,6 @@ Which HTTP status code indicates that a requested resource was not found on the 
             if (tag === 'TEXTAREA' || tag === 'SELECT') return;
 
             const key = e.key.toUpperCase();
-            // 1~5 또는 A~E 보기 선택
             const numMap = { '1': 'A', '2': 'B', '3': 'C', '4': 'D', '5': 'E' };
             const choiceId = numMap[key] || (['A', 'B', 'C', 'D', 'E'].includes(key) ? key : null);
 
@@ -1807,7 +1835,6 @@ Which HTTP status code indicates that a requested resource was not found on the 
                 if (e.changedTouches.length !== 1) return;
                 const dx = e.changedTouches[0].clientX - touchStartX;
                 const dy = e.changedTouches[0].clientY - touchStartY;
-                // 수평 스와이프가 수직 스크롤보다 확실히 클 때만 동작
                 if (Math.abs(dx) > 75 && Math.abs(dx) > Math.abs(dy) * 1.6) {
                     if (dx < 0) nextQuestion();
                     else prevQuestion();
@@ -2053,7 +2080,6 @@ Which HTTP status code indicates that a requested resource was not found on the 
                 return;
             }
 
-            // 필터 모드 분기: 누적 오답 집중 / 북마크 집중 / 일반
             if (filterMode === 'wrong') {
                 const wrongStats = getAccumulatedWrongStats(subjectName);
                 if (wrongStats.sortedNumbers.length === 0) {
@@ -2472,7 +2498,6 @@ Which HTTP status code indicates that a requested resource was not found on the 
             }
 
             const percentage = Math.round((scoreCorrect / answeredTotal) * 100);
-            const firstNo = currentQuestions[0] ? currentQuestions[0].number : 1;
             const timeSuffix = studyElapsedSeconds > 0 ? ` · ⏱️${formatDurationKorean(studyElapsedSeconds)}` : '';
 
             appendLocalHistory({
